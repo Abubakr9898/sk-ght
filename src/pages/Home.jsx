@@ -10,7 +10,7 @@ const SLIDES = [
   { src: HERO.heroHilux, label: 'Toyota Hilux tyres', bright: 1.45 },
   { src: HERO.heroCorolla, label: 'Toyota Corolla tyres' },
   { src: HERO.heroSportage, label: 'Kia Sportage tyres' },
-  { src: HERO.heroTractor, label: 'Massey Ferguson tractor tyres', pos: 'center 30%' },
+  { src: HERO.heroTractor, label: 'Massey Ferguson tractor tyres' },
   { src: HERO.heroCar, label: 'Car tyres', flip: true },
 ]
 const SLIDE_MS = 6500

@@ -28,8 +28,10 @@ import pantherLogo from '../assets/brands/panther-logo.png'
 import pantherJandaar from '../assets/brands/panther-jandaar.webp'
 import gtrCutout from '../assets/brands/gtr-thunder-max-cutout.webp'
 import heroCar from '../assets/hero/gtr-honda.webp'
-import heroTractor from '../assets/hero/tractor-mf-cane.webp'
-import tractorDusk from '../assets/hero/tractor-mf-dusk.webp'
+// Pakistani Massey Ferguson 240 (Millat) — Pexels licence.
+import heroTractor from '../assets/hero/tractor-pk-mf240.webp'
+// Massey Ferguson 275 — Pexels licence (photo mirrored, badge kept readable).
+import pantherTractor from '../assets/hero/tractor-mf275.webp'
 import heroPickup from '../assets/hero/gtr-jac.webp'
 import gtrCarRight from '../assets/hero/gtr-honda-flip.webp'
 // Car photos: Hilux & Sportage from Pexels/Unsplash (plates blurred); Corolla from Toyota Indus official site.
@@ -63,7 +65,7 @@ export const BRAND_IMG = {
 
 // Big lifestyle banner per brand (brand pages).
 // Vehicle sits on the right so it isn't hidden behind the text.
-export const BRAND_BANNER = { servis: tractorRear, gtr: gtrCarRight, panther: tractorDusk }
+export const BRAND_BANNER = { servis: tractorRear, gtr: gtrCarRight, panther: pantherTractor }
 
 export const POST_IMG = {
   'how-to-read-tyre-size': treadSide,

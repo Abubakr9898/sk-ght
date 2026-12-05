@@ -1,14 +1,14 @@
 import { useEffect, useState } from 'react'
 import { Link, navigate } from '../router.jsx'
 import { BRANDS, VEHICLES, SERVICES, WHY, STEPS, STATS, POSTS, SITE } from '../data/site.js'
-import { IMG, BRAND_IMG, HERO, LOGO, SHOWCASE } from '../data/images.js'
+import { IMG, BRAND_IMG, HERO, LOGO, SHOWCASE, PRODUCT, VEHICLE_TYRE } from '../data/images.js'
 import Icon from '../components/Icon.jsx'
 import { Button, Counter, CtaBand, Marquee, Photo, SectionHead, Tilt, Product } from '../components/ui.jsx'
 import { PostCard } from './Blog.jsx'
 
 const SLIDES = [
   { src: HERO.heroHilux, label: 'Toyota Hilux tyres', bright: 1.45 },
-  { src: HERO.heroCorolla, label: 'Toyota Corolla tyres', mpos: '92% 50%' },
+  { src: HERO.heroCorolla, label: 'Toyota Corolla tyres', mpos: '100% 50%' },
   { src: HERO.heroSportage, label: 'Kia Sportage tyres' },
   { src: HERO.heroTractor, label: 'Massey Ferguson tractor tyres' },
   { src: HERO.heroCar, label: 'Car tyres', flip: true },
@@ -179,7 +179,10 @@ function VehiclesSection() {
         <div className="vehicle-grid">
           {VEHICLES.map((v, i) => (
             <Link key={v.slug} to={`/tyres?vehicle=${v.slug}`} className="vehicle-tile" data-reveal style={{ '--delay': `${i * 0.07}s` }}>
-              <span className="vehicle-tile__icon"><Icon name={v.icon} size={40} strokeWidth={1.4} /></span>
+              <span className="vehicle-tile__media">
+                <img src={PRODUCT[VEHICLE_TYRE[v.slug]]} alt="" loading="lazy" decoding="async" />
+                <span className="vehicle-tile__icon"><Icon name={v.icon} size={22} strokeWidth={1.8} /></span>
+              </span>
               <strong>{v.name}</strong>
               <span>{v.blurb}</span>
               <Icon name="arrow" size={18} className="vehicle-tile__arrow" />

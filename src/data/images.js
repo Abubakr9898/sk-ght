@@ -14,11 +14,16 @@ import tractorTread from '../assets/img/tractor-tread.jpg'
 import tractorFront from '../assets/img/tractor-front.jpg'
 import tractorHay from '../assets/img/tractor-hay.jpg'
 import tractorSunset from '../assets/img/tractor-sunset.jpg'
+// Hino truck banner from gtr.com.pk.
+import truckArt from '../assets/hero/gtr-hino.webp'
+// Studio banner made from the official Servis rickshaw tyre shot.
+import rickshawTyre from '../assets/img/rickshaw-tyre.jpg'
 
 export const IMG = {
   motoSunset,
   stackAlloy, stackGarage, stackTread, treadMacro, treadSide, treadDark,
   tractorPlough, tractorRear, tractorTread, tractorFront, tractorHay, tractorSunset,
+  truckArt, rickshawTyre,
 }
 
 // Official brand logos and product shots (from servistyres.com, gtr.com.pk, panthertyres.com).
@@ -34,7 +39,7 @@ import heroTractor from '../assets/hero/tractor-pk-mf240.webp'
 import pantherTractor from '../assets/hero/tractor-mf275.webp'
 import heroPickup from '../assets/hero/gtr-jac.webp'
 import gtrCarRight from '../assets/hero/gtr-honda-flip.webp'
-// Car photos: Hilux & Sportage from Pexels/Unsplash (plates blurred); Corolla from Toyota Indus official site.
+// Car photos: Hilux & Sportage from Pexels/Unsplash (plates blurred); Corolla: official Toyota Indus cutout (toyota-indus.com/corolla) on our showroom backdrop.
 import heroHilux from '../assets/hero/hilux.webp'
 import heroCorolla from '../assets/hero/corolla.webp'
 import heroSportage from '../assets/hero/sportage.webp'
@@ -74,4 +79,15 @@ export const POST_IMG = {
   'motorcycle-tyre-care': motoSunset,
   'tube-vs-tubeless': stackTread,
   'choosing-tractor-tyres': tractorSunset,
+}
+
+// Shop-by-vehicle: the real tyre shown on each tile, and the photo at the top of the
+// Tyres page when that vehicle is picked.
+export const VEHICLE_TYRE = {
+  tractor: 'servis-champion', car: 'gtr-thunder-max', suv: 'gtr-velotrak', motorcycle: 'servis-cheetah',
+  rickshaw: 'servis-rickshaw', lcv: 'gtr-euro-load', truck: 'gtr-super-tiger',
+}
+export const VEHICLE_PHOTO = {
+  tractor: HERO.heroTractor, car: HERO.heroCar, suv: HERO.heroSportage, motorcycle: IMG.motoSunset,
+  rickshaw: IMG.rickshawTyre, lcv: HERO.heroHilux, truck: IMG.truckArt,
 }

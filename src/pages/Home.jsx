@@ -8,7 +8,7 @@ import { PostCard } from './Blog.jsx'
 
 const SLIDES = [
   { src: HERO.heroHilux, label: 'Toyota Hilux tyres', bright: 1.45 },
-  { src: HERO.heroCorolla, label: 'Toyota Corolla tyres', pos: 'center 60%' },
+  { src: HERO.heroCorolla, label: 'Toyota Corolla tyres' },
   { src: HERO.heroSportage, label: 'Kia Sportage tyres' },
   { src: HERO.heroTractor, label: 'Massey Ferguson tractor tyres', pos: 'center 30%' },
   { src: HERO.heroCar, label: 'Car tyres', flip: true },

@@ -32,7 +32,7 @@ import heroTractor from '../assets/hero/tractor-mf-cane.webp'
 import tractorDusk from '../assets/hero/tractor-mf-dusk.webp'
 import heroPickup from '../assets/hero/gtr-jac.webp'
 import gtrCarRight from '../assets/hero/gtr-honda-flip.webp'
-// Real car photos: Pexels / Unsplash licence (number plates blurred).
+// Car photos: Hilux & Sportage from Pexels/Unsplash (plates blurred); Corolla from Toyota Indus official site.
 import heroHilux from '../assets/hero/hilux.webp'
 import heroCorolla from '../assets/hero/corolla.webp'
 import heroSportage from '../assets/hero/sportage.webp'

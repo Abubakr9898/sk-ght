@@ -928,3 +928,11 @@ body:has(.drawer.is-open) .wa-fab { opacity: 0; visibility: hidden; pointer-even
 .vehicle-tile:hover .vehicle-tile__arrow { color: var(--accent-2, #b77a00); }
 @media (max-width: 640px) { .vehicle-tile:last-child:nth-child(odd) .vehicle-tile__media { aspect-ratio: 2 / 1; } }
 @media (max-width: 640px) { .vehicle-tile:last-child:nth-child(odd) .vehicle-tile__media::before { width: auto; height: 86%; } }
+
+/* Phone: a page can swap in its own header photo and band height (e.g. the tall truck photo) */
+@media (max-width: 640px) {
+  .page-hero { padding-top: calc(var(--mh, 60vw) + 6px); }
+  .page-hero::before { height: var(--mh, 60vw); background-image: var(--photo-m, var(--photo)); }
+  .page-hero::after { height: var(--mh, 60vw); }
+}
+@media (max-width: 640px) { .hero__slide[style*="--msrc"] { background-image: var(--msrc) !important; } }

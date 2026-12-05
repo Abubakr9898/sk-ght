@@ -110,9 +110,12 @@ export function SectionHead({ eyebrow, title, text, center = false }) {
   )
 }
 
-export function PageHero({ eyebrow, title, text, crumbs = [], image = IMG.tractorTread, children }) {
+export function PageHero({ eyebrow, title, text, crumbs = [], image = IMG.tractorTread, mobileImage, mobileHeight, children }) {
+  const style = { '--photo': `url(${image})` }
+  if (mobileImage) style['--photo-m'] = `url(${mobileImage})`
+  if (mobileHeight) style['--mh'] = `${mobileHeight}vw`
   return (
-    <section className="page-hero" style={{ '--photo': `url(${image})` }}>
+    <section className="page-hero" style={style}>
       <div className="page-hero__lines" aria-hidden="true">
         {Array.from({ length: 6 }, (_, i) => <span key={i} style={{ '--i': i }} />)}
       </div>

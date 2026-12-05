@@ -14,8 +14,9 @@ import tractorTread from '../assets/img/tractor-tread.jpg'
 import tractorFront from '../assets/img/tractor-front.jpg'
 import tractorHay from '../assets/img/tractor-hay.jpg'
 import tractorSunset from '../assets/img/tractor-sunset.jpg'
-// Hino truck banner from gtr.com.pk.
-import truckArt from '../assets/hero/gtr-hino.webp'
+// Pakistani truck art — Pexels licence (plate letters painted out; whole truck over a blurred backdrop).
+import truckArt from '../assets/img/truck-art.jpg'
+import truckArtMobile from '../assets/img/truck-art-mobile.jpg'
 // Studio banner made from the official Servis rickshaw tyre shot.
 import rickshawTyre from '../assets/img/rickshaw-tyre.jpg'
 
@@ -23,7 +24,7 @@ export const IMG = {
   motoSunset,
   stackAlloy, stackGarage, stackTread, treadMacro, treadSide, treadDark,
   tractorPlough, tractorRear, tractorTread, tractorFront, tractorHay, tractorSunset,
-  truckArt, rickshawTyre,
+  truckArt, truckArtMobile, rickshawTyre,
 }
 
 // Official brand logos and product shots (from servistyres.com, gtr.com.pk, panthertyres.com).
@@ -39,12 +40,16 @@ import heroTractor from '../assets/hero/tractor-pk-mf240.webp'
 import pantherTractor from '../assets/hero/tractor-mf275.webp'
 import heroPickup from '../assets/hero/gtr-jac.webp'
 import gtrCarRight from '../assets/hero/gtr-honda-flip.webp'
-// Car photos: Hilux & Sportage from Pexels/Unsplash (plates blurred); Corolla: official Toyota Indus cutout (toyota-indus.com/corolla) on our showroom backdrop.
+// Car photos: Hilux & Sportage from Pexels/Unsplash (plates blurred); Corolla Altis photo from Toyota Ravi (toyotaravi.com), edges extended to fit the slide.
 import heroHilux from '../assets/hero/hilux.webp'
 import heroCorolla from '../assets/hero/corolla.webp'
+import heroCorollaMobile from '../assets/hero/corolla-mobile.webp'
 import heroSportage from '../assets/hero/sportage.webp'
+// Hyundai Porter (Shehzore successor) loader — official Hyundai Nishat banner, background worker removed.
+import porter from '../assets/hero/porter.webp'
+import porterMobile from '../assets/hero/porter-mobile.webp'
 
-export const HERO = { heroCar, heroTractor, heroPickup, heroHilux, heroCorolla, heroSportage }
+export const HERO = { heroCar, heroTractor, heroPickup, heroHilux, heroCorolla, heroCorollaMobile, heroSportage }
 
 export const LOGO = { servis: servisLogo, gtr: gtrLogo, panther: pantherLogo }
 
@@ -89,5 +94,11 @@ export const VEHICLE_TYRE = {
 }
 export const VEHICLE_PHOTO = {
   tractor: HERO.heroTractor, car: HERO.heroCar, suv: HERO.heroSportage, motorcycle: IMG.motoSunset,
-  rickshaw: IMG.rickshawTyre, lcv: HERO.heroHilux, truck: IMG.truckArt,
+  rickshaw: IMG.rickshawTyre, lcv: porter, truck: IMG.truckArt,
+}
+
+// Phone-only header photo + band height (vw) where the wide banner doesn't suit a phone.
+export const VEHICLE_PHOTO_MOBILE = {
+  truck: { src: IMG.truckArtMobile, height: 115 },
+  lcv: { src: porterMobile },
 }

@@ -881,3 +881,21 @@ img[data-brand="panther"].brand-logo--lg { height: 120px; }
 .brand-hero--photo::after { background: linear-gradient(90deg, rgba(8, 8, 9, 0.95) 0%, rgba(8, 8, 9, 0.78) 34%, rgba(8, 8, 9, 0.15) 64%, rgba(8, 8, 9, 0.05) 100%), linear-gradient(0deg, var(--bg) 0%, transparent 30%); }
 .brand-hero--photo .brand-hero__bg { opacity: 0.5; }
 @media (max-width: 640px) { .brand-hero--photo::after { background: linear-gradient(0deg, var(--bg) 0%, rgba(10, 10, 11, 0.7) 50%, rgba(10, 10, 11, 0.8) 100%); } }
+
+/* ---------- Mobile: show photos as a clear picture on top, text underneath ---------- */
+@media (max-width: 640px) {
+  .hero { display: block; min-height: 0; padding: 0 0 120px; }
+  .hero__slides { position: relative; inset: auto; height: 64vw; }
+  .hero__slide { inset: 0; }
+  .hero__shade { inset: 0 0 auto 0; height: 64vw; background: linear-gradient(0deg, var(--bg) 0%, rgba(10, 10, 11, 0) 38%), linear-gradient(180deg, rgba(10, 10, 11, 0.35) 0%, transparent 25%); }
+  .hero__slash { display: none; }
+  .hero__inner { padding-top: 8px; }
+  .hero__nav { display: flex; position: absolute; top: calc(64vw - 26px); left: 16px; right: auto; bottom: auto; }
+  .hero__bar { width: 34px; }
+
+  .page-hero, .brand-hero--photo { display: block; min-height: 0; padding: calc(60vw + 6px) 0 48px; }
+  .page-hero::before, .brand-hero--photo::before { inset: 0 0 auto 0; height: 60vw; animation: none; background-size: cover; }
+  .page-hero::after, .brand-hero--photo::after { inset: 0 0 auto 0; height: 60vw; background: linear-gradient(0deg, var(--bg) 0%, rgba(10, 10, 11, 0) 45%); }
+  .page-hero__lines { display: none; }
+  .brand-hero--photo .brand-hero__bg { display: none; }
+}

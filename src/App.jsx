@@ -33,7 +33,7 @@ function resolve({ path, query }) {
         const b = BRANDS.find((x) => x.slug === parts[1])
         return b ? { el: <BrandDetail slug={b.slug} />, title: `${b.name} Tyres` } : { el: <NotFound />, title: 'Not found' }
       }
-      return { el: <Brands />, title: 'Our Brands' }
+      return { el: <Brands />, title: 'Brands We Sell' }
     case 'services': return { el: <Services />, title: 'Services' }
     case 'about': return { el: <About />, title: 'About Us' }
     case 'blog':

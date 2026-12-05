@@ -16,8 +16,8 @@ export const SITE = {
   mapLink: 'https://maps.google.com', // TODO: Google Maps link to the shop
   hours: [
     { day: 'Monday – Saturday', time: '9:00 AM – 9:00 PM' },
-    { day: 'Sunday', time: '11:00 AM – 6:00 PM' },
-  ], // TODO: confirm opening hours
+    { day: 'Sunday', time: 'Closed' },
+  ], // TODO: confirm opening times (days confirmed: Mon–Sat, Sunday closed)
   social: {
     facebook: '#', // TODO
     instagram: '#', // TODO
@@ -27,62 +27,62 @@ export const SITE = {
 
 // TODO: confirm these figures with the client before going live
 export const STATS = [
-  { value: 3, suffix: '', label: 'Authorised brands' },
+  { value: 3, suffix: '', label: 'Authorised dealerships' },
   { value: 150, suffix: '+', label: 'Tyre sizes in stock' },
-  { value: 6, suffix: '', label: 'Vehicle types covered' },
-  { value: 7, suffix: ' days', label: 'Open every week' },
+  { value: 7, suffix: '', label: 'Vehicle types covered' },
+  { value: 6, suffix: ' days', label: 'Open Monday to Saturday' },
 ]
 
 export const BRANDS = [
   {
     slug: 'servis',
     name: 'Servis',
-    color: '#ff4d2e',
+    color: '#ff3b30',
     tagline: 'Tractor & farm tyre specialist',
     summary:
-      'Trusted across Pakistan for tractor and farm tyres, plus motorcycle, rickshaw and car sizes. Tough construction and strong value for local fields and roads.',
+      'Pakistan\'s trusted name for tractor tyres: Champion, Rustam, Gold and Hercules rear tyres, Longlife fronts, plus motorcycle, rickshaw and loader sizes.',
     description:
-      'Servis tyres are built for the fields and roads of Pakistan: heavy farm work, rough village tracks and busy city streets. As an authorised Servis dealer we stock front and rear tractor tyres, trolley tyres, and a wide range of motorcycle, rickshaw and car sizes.',
-    categories: ['tractor', 'motorcycle', 'rickshaw', 'car', 'lcv'],
+      'Servis Long March tyres are built for the fields and roads of Pakistan. As an authorised Servis dealer we stock rear tractor tyres (Champion, Rustam, King, Zameendar, Gold, Hercules Plus), Longlife front tyres, trolley tyres, and a wide range of motorcycle, rickshaw and Suzuki/loader sizes.',
+    categories: ['tractor', 'motorcycle', 'rickshaw', 'lcv'],
     highlights: [
-      'Front & rear tractor tyres',
-      'Trolley and trailer tyres',
-      'Motorcycle, rickshaw and car sizes',
+      'Rear tractor tyres 12.4-28 to 18.4-30 and 15.5-38',
+      'Longlife front tyres 6.00-16, 7.50-16, 7.50-20',
+      'Motorcycle, rickshaw and loader sizes',
       'Genuine stock with manufacturer warranty',
     ],
   },
   {
     slug: 'gtr',
     name: 'GTR',
-    color: '#ffb81c',
-    tagline: 'Performance with every turn',
+    color: '#d9dde4',
+    tagline: 'Car, SUV, truck & tractor tyres',
     summary:
-      'Car, SUV and light-truck tyres tuned for confident braking, quiet cruising and long tread life on motorway and city drives alike.',
+      'Made in Karachi since 1963. Tubeless radials for cars and SUVs (BG and EURO patterns), light-truck, truck & bus, and Power Lug tractor tyres.',
     description:
-      'GTR tyres focus on cars, SUVs and light trucks. Expect sharper handling, short wet braking and a comfortable, quiet ride. We help you choose the right GTR pattern for how you drive, whether that is a daily commute, family trips or heavy commercial loads.',
-    categories: ['car', 'suv', 'lcv'],
+      'GTR tyres are made by Ghandhara Tyre and Rubber Company (formerly General Tyre & Rubber Company of Pakistan) in Karachi since 1963. We stock BG Thunder Max, Euro Kruze and other car radials, BG Velotrak and Raptor SUV tyres, Euro Load and BG Cargo for pickups, Super Tiger truck tyres, and Power Lug and Double Bull tractor tyres.',
+    categories: ['car', 'suv', 'lcv', 'truck', 'tractor', 'motorcycle'],
     highlights: [
-      'Passenger car, SUV and 4x4 sizes',
-      'Light-truck and commercial tyres',
-      'Balanced grip in dry and wet conditions',
-      'Expert advice on the right size and pattern',
+      'Car radials 145/70 R12 to 215/50 R17',
+      'SUV sizes up to 265/60 R18 (Fortuner, Revo)',
+      'Pickup, truck & bus tyres',
+      'Power Lug & Double Bull tractor tyres',
     ],
   },
   {
     slug: 'panther',
     name: 'Panther',
-    color: '#38d39f',
+    color: '#f5b82e',
     tagline: 'Tough tyres for farm & road',
     summary:
-      'Hard-wearing tractor tyres built for deep grip in the field, plus strong motorcycle and rickshaw tyres for daily heavy use.',
+      'Deep-grip tractor tyres (Supreme, Kisaan Dost, Fateh, Rhino), Haryali fronts, plus Trekker motorcycle, Mazboot rickshaw and Sultan truck tyres.',
     description:
-      'Panther is the go-to choice for farmers and riders who need strength and long life. Their tractor tyres give deep grip in soft soil and carry heavy loads, while their motorcycle and rickshaw tyres handle rough roads and daily commercial use. We keep popular Panther sizes in stock all year round.',
-    categories: ['tractor', 'motorcycle', 'rickshaw'],
+      'Panther Tyres is the go-to choice for farmers and riders who need strength and long life. Their tractor tyres give deep grip in soft soil and carry heavy loads, while their motorcycle, rickshaw and truck tyres handle rough roads and daily commercial use. We keep popular Panther sizes in stock all year round.',
+    categories: ['tractor', 'motorcycle', 'rickshaw', 'lcv', 'truck'],
     highlights: [
-      'Deep-lug tractor tyres for field grip',
-      'Strong casing for heavy farm loads',
-      'Motorcycle & rickshaw tyres and tubes',
-      'Great value for daily hard use',
+      'Rear tractor tyres 12.4/11-28 to 18.4/15-30 and 15.5-38',
+      'Haryali & Tractor Front 6.00-16, 7.50-16',
+      'Trekker motorcycle and Mazboot rickshaw tyres',
+      'Sultan truck and Loha loader tyres',
     ],
   },
 ]
@@ -93,28 +93,35 @@ export const VEHICLES = [
   { slug: 'suv', name: 'SUV & 4x4', icon: 'suv', blurb: 'Crossovers & off-road' },
   { slug: 'motorcycle', name: 'Motorcycle', icon: 'bike', blurb: 'Bikes & scooters' },
   { slug: 'rickshaw', name: 'Rickshaw', icon: 'rickshaw', blurb: 'Three-wheelers & loaders' },
-  { slug: 'lcv', name: 'Light Truck', icon: 'truck', blurb: 'Pickups, vans & LCVs' },
+  { slug: 'lcv', name: 'Pickup & Loader', icon: 'truck', blurb: 'Suzuki, loaders & vans' },
+  { slug: 'truck', name: 'Truck & Bus', icon: 'truck', blurb: 'Heavy trucks & buses' },
 ]
 
 // Tyre range by vehicle type. Stock varies, so the site always asks customers to confirm.
-// TODO: confirm tractor and trolley sizes with the client's actual stock
+// Real patterns & sizes from the official Servis, GTR and Panther websites (Dec 2026).
 export const RANGE = [
-  { id: 13, vehicle: 'tractor', brand: 'servis', title: 'Tractor — Rear Drive', sizes: ['12.4-28', '13.6-28', '14.9-28', '16.9-28'], type: 'Bias, tube type', use: 'Field & haulage' },
-  { id: 14, vehicle: 'tractor', brand: 'panther', title: 'Tractor — Deep Lug Rear', sizes: ['13.6-28', '14.9-28', '16.9-30'], type: 'Bias, tube type', use: 'Soft soil & heavy loads' },
-  { id: 15, vehicle: 'tractor', brand: 'servis', title: 'Tractor — Front', sizes: ['6.00-16', '6.50-16', '7.50-16'], type: 'Bias, tube type', use: 'Steering & control' },
-  { id: 16, vehicle: 'tractor', brand: 'panther', title: 'Trolley & Trailer', sizes: ['7.50-16', '7.50-20'], type: 'Bias, tube type', use: 'Farm trolleys' },
-  { id: 1, vehicle: 'motorcycle', brand: 'servis', title: 'Motorcycle — Front & Rear', sizes: ['2.25-17', '2.50-17', '2.75-17', '3.00-17', '3.00-18'], type: 'Tube & Tubeless', use: 'City & highway' },
-  { id: 2, vehicle: 'motorcycle', brand: 'panther', title: 'Motorcycle — Heavy Duty', sizes: ['2.50-17', '2.75-17', '3.00-17', '3.00-18'], type: 'Tube type', use: 'Loaded & commercial' },
-  { id: 3, vehicle: 'motorcycle', brand: 'servis', title: 'Scooter Tyres', sizes: ['90/90-10', '3.50-10', '90/90-12'], type: 'Tubeless', use: 'Urban riding' },
-  { id: 4, vehicle: 'rickshaw', brand: 'panther', title: 'Rickshaw — Load Master', sizes: ['4.00-8', '4.50-10', '4.50-12'], type: 'Tube type', use: 'Passenger & loader' },
-  { id: 5, vehicle: 'rickshaw', brand: 'servis', title: 'Rickshaw — All Road', sizes: ['4.00-8', '4.00-12'], type: 'Tube type', use: 'Daily commercial' },
-  { id: 6, vehicle: 'car', brand: 'gtr', title: 'Passenger Car — Touring', sizes: ['145/80 R12', '155/65 R13', '165/65 R14', '175/70 R14'], type: 'Tubeless radial', use: 'Comfort & economy' },
-  { id: 7, vehicle: 'car', brand: 'gtr', title: 'Sedan — Performance', sizes: ['185/65 R15', '195/65 R15', '205/55 R16', '215/55 R17'], type: 'Tubeless radial', use: 'Grip & handling' },
-  { id: 8, vehicle: 'car', brand: 'servis', title: 'Passenger Car — City', sizes: ['145/70 R12', '155/70 R13', '165/70 R14'], type: 'Tubeless radial', use: 'City driving' },
-  { id: 9, vehicle: 'suv', brand: 'gtr', title: 'SUV — Highway Terrain', sizes: ['215/65 R16', '225/65 R17', '235/60 R18'], type: 'Tubeless radial', use: 'On-road comfort' },
-  { id: 10, vehicle: 'suv', brand: 'gtr', title: '4x4 — All Terrain', sizes: ['245/70 R16', '265/65 R17', '265/60 R18'], type: 'Tubeless radial', use: 'On & off-road' },
-  { id: 11, vehicle: 'lcv', brand: 'gtr', title: 'Light Truck — Cargo', sizes: ['185 R14C', '195 R15C', '205/70 R15C'], type: 'Reinforced', use: 'Heavy loads' },
-  { id: 12, vehicle: 'lcv', brand: 'servis', title: 'Pickup & Van', sizes: ['155 R12C', '165 R13C', '185 R14C'], type: 'Reinforced', use: 'Commercial' },
+  { id: 'servis-champion', vehicle: 'tractor', brand: 'servis', title: 'Champion · Rustam · King (Rear)', sizes: ['12.4-28', '13.6-28', '14.9-28'], type: 'Bias, tube type', use: 'Massey & Fiat tractors' },
+  { id: 'servis-gold', vehicle: 'tractor', brand: 'servis', title: 'Gold · Hercules Plus (Rear)', sizes: ['16.9-30', '18.4-30', '15.5-38'], type: 'Bias, tube type', use: 'Big tractors & Belarus' },
+  { id: 'servis-longlife-front', vehicle: 'tractor', brand: 'servis', title: 'Longlife (Front)', sizes: ['6.00-16', '7.50-16', '7.50-20', '9.00-20 HD'], type: 'Bias, tube type', use: 'Steering & control' },
+  { id: 'servis-trolley', vehicle: 'tractor', brand: 'servis', title: 'Long Life Trolley', sizes: ['3.00-8', '3.50-8', '4.00-8'], type: 'Bias, tube type', use: 'Trolleys & wheel barrows' },
+  { id: 'servis-cheetah', vehicle: 'motorcycle', brand: 'servis', title: 'Cheetah · Winner · Longlife', sizes: ['2.25-17', '2.50-17', '2.75-17', '3.00-17', '2.50-18', '2.75-18', '90/90-18'], type: 'Tube & tubeless', use: '70cc to 150cc bikes' },
+  { id: 'servis-rickshaw', vehicle: 'rickshaw', brand: 'servis', title: 'Champion · Longlife', sizes: ['4.00-8', '135-10', '135-10 HP'], type: 'Bias, tube type', use: 'Rickshaw & CNG' },
+  { id: 'servis-champion-dg', vehicle: 'lcv', brand: 'servis', title: 'Champion CG / DG · Bazuka', sizes: ['4.50-12', '5.00-12', '6.50-14', '7.50-16'], type: 'Bias, tube type', use: 'Suzuki pickup & loader' },
+  { id: 'panther-kisaan-dost', vehicle: 'tractor', brand: 'panther', title: 'Supreme · Kisaan Dost · Fateh (Rear)', sizes: ['12.4/11-28', '13.6-28', '14.9/13-28', '16.9/14-30', '18.4/15-30'], type: 'Bias, tube type', use: 'Deep grip, heavy loads' },
+  { id: 'panther-rhino', vehicle: 'tractor', brand: 'panther', title: 'Rhino (Rear)', sizes: ['15.5-38'], type: 'Bias, tube type', use: 'Large tractors' },
+  { id: 'panther-haryali', vehicle: 'tractor', brand: 'panther', title: 'Haryali · Tractor Front', sizes: ['6.00-16', '7.50-16', '12.4-24 (4x4)'], type: 'Bias, tube type', use: 'Steering & control' },
+  { id: 'panther-trekker', vehicle: 'motorcycle', brand: 'panther', title: 'Trekker · Power Plus · Zoro', sizes: ['2.50-17', '2.75-17', '3.00-17', '2.50-18', '2.75-18', '90/90-18', '90/90-12 TL'], type: 'Tube & tubeless', use: 'Bikes & scooters' },
+  { id: 'panther-mazboot', vehicle: 'rickshaw', brand: 'panther', title: 'Mazboot · Josh · Dabang', sizes: ['4.00-8', '135-10'], type: 'Bias, tube type', use: 'Rickshaw & loader' },
+  { id: 'panther-captain', vehicle: 'lcv', brand: 'panther', title: 'Loha · Captain · Hulk', sizes: ['4.50-12', '5.00-12', '6.50-14', '6.00-16'], type: 'Bias, tube type', use: 'Loaders & jeeps' },
+  { id: 'panther-sultan', vehicle: 'truck', brand: 'panther', title: 'Sultan (Truck)', sizes: ['7.50-16', '9.00-20', '10.00-20', '11.00-20'], type: 'Bias, tube type', use: 'Trucks & buses' },
+  { id: 'gtr-thunder-max', vehicle: 'car', brand: 'gtr', title: 'BG Thunder Max · Euro Star', sizes: ['175/65 R15', '195/65 R15', '205/55 R16', '215/50 R17'], type: 'Tubeless radial', use: 'Sedans: Civic, Corolla' },
+  { id: 'gtr-euro-kruze', vehicle: 'car', brand: 'gtr', title: 'Euro Kruze · Euro Kompact · BG Traker', sizes: ['145/80 R12', '155/70 R12', '165/70 R12', '165/65 R13', '185/65 R14'], type: 'Tubeless radial', use: 'Hatchbacks & small cars' },
+  { id: 'gtr-velotrak', vehicle: 'suv', brand: 'gtr', title: 'BG Velotrak Plus · Raptor · Max Sport', sizes: ['215/60 R17', '225/55 R18', '265/60 R18'], type: 'Tubeless radial', use: 'SUVs: Fortuner, Sportage' },
+  { id: 'gtr-euro-load', vehicle: 'lcv', brand: 'gtr', title: 'Euro Load · BG Cargo · Vano Plus', sizes: ['145 R12 C', '185 R14 C', '195 R15 C', '205/70 R15 C'], type: 'Light-truck radial', use: 'Pickups, vans & Hiace' },
+  { id: 'gtr-super-tiger', vehicle: 'truck', brand: 'gtr', title: 'Super Tiger · HCT (Truck & Bus)', sizes: ['9.00-20', '10.00-20', '11.00-20', '12.00-20'], type: 'Bias, tube type', use: 'Trucks & buses' },
+  { id: 'gtr-double-bull', vehicle: 'tractor', brand: 'gtr', title: 'Power Lug · Double Bull Power (Rear)', sizes: ['12.4/11-28', '13.6-28', '14.9-28', '18.4-30', '15.5-38'], type: 'Bias, tube type', use: 'Massey & New Holland' },
+  { id: 'gtr-agri-gold', vehicle: 'tractor', brand: 'gtr', title: 'Agri Trac · Agri Gold (Front)', sizes: ['6.00-16', '7.50-16', '7.50-20', '9.00-20'], type: 'Bias, tube type', use: 'Steering & control' },
+  { id: 'gtr-black-cobra', vehicle: 'motorcycle', brand: 'gtr', title: 'Black Cobra · Hyper Sonic', sizes: ['2.25-17', '2.50-17', '3.00-17', '2.50-18', '2.75-18'], type: 'Bias, tube type', use: 'Daily bikes' },
 ]
 
 // The shop sells tyres only (no fitting on site).

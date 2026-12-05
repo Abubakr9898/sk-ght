@@ -2,8 +2,8 @@ import { useMemo } from 'react'
 import { navigate } from '../router.jsx'
 import { BRANDS, RANGE, VEHICLES, brandBySlug, vehicleBySlug, waLink } from '../data/site.js'
 import Icon, { WhatsAppIcon } from '../components/Icon.jsx'
-import { IMG, RANGE_IMG } from '../data/images.js'
-import { CtaBand, PageHero, Photo } from '../components/ui.jsx'
+import { IMG, PRODUCT, LOGO } from '../data/images.js'
+import { CtaBand, PageHero, Product } from '../components/ui.jsx'
 
 const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '')
 
@@ -12,9 +12,9 @@ export function RangeCard({ item, delay = 0 }) {
   const v = vehicleBySlug(item.vehicle)
   return (
     <article className="range-card" style={{ '--c': b.color, '--delay': `${delay}s` }} data-reveal>
-      <Photo src={RANGE_IMG[item.id]} alt={`${b.name} ${item.title}`} className="range-card__media">
-        <span className="range-card__brand">{b.name}</span>
-      </Photo>
+      <Product src={PRODUCT[item.id]} alt={`${b.name} ${item.title} tyre`} className="range-card__media">
+        <span className="range-card__brand"><img src={LOGO[b.slug]} data-brand={b.slug} alt={b.name} /></span>
+      </Product>
       <div className="range-card__body">
         <span className="range-card__vehicle"><Icon name={v.icon} size={16} /> {v.name}</span>
         <h3>{item.title}</h3>

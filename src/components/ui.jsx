@@ -174,6 +174,18 @@ export function Marquee({ items }) {
 }
 
 // Real photo with lazy loading and a slow zoom on hover (via .photo CSS).
+// Official product shot on a light "studio" stage (white backgrounds blend away).
+export function Product({ src, alt = '', className = '', logo, brand, children }) {
+  return (
+    <div className={`stage ${className}`}>
+      <span className="stage__ring" aria-hidden="true" />
+      <img src={src} alt={alt} loading="lazy" decoding="async" className="stage__tyre" />
+      {logo && <img src={logo} alt="" className="stage__logo" data-brand={brand} />}
+      {children}
+    </div>
+  )
+}
+
 export function Photo({ src, alt = '', className = '', eager = false, children, ...rest }) {
   return (
     <div className={`photo ${className}`} {...rest}>

@@ -1,22 +1,27 @@
 import { useEffect, useState } from 'react'
 import { Link, navigate } from '../router.jsx'
 import { BRANDS, VEHICLES, SERVICES, WHY, STEPS, STATS, POSTS, SITE } from '../data/site.js'
-import { IMG, BRAND_IMG } from '../data/images.js'
+import { IMG, BRAND_IMG, HERO, LOGO, SHOWCASE } from '../data/images.js'
 import Icon from '../components/Icon.jsx'
-import { Button, Counter, CtaBand, Marquee, Photo, SectionHead, Tilt } from '../components/ui.jsx'
+import { Button, Counter, CtaBand, Marquee, Photo, SectionHead, Tilt, Product } from '../components/ui.jsx'
 import { PostCard } from './Blog.jsx'
 
 const SLIDES = [
-  { src: IMG.tractorSunset, label: 'Tractor & farm tyres' },
-  { src: IMG.tractorTyre, label: 'Deep-lug rear tyres' },
-  { src: IMG.carWheelDusk, label: 'Car & SUV tyres' },
-  { src: IMG.motoSunset, label: 'Motorcycle tyres' },
+  { src: HERO.heroHilux, label: 'Toyota Hilux tyres', bright: 1.45 },
+  { src: HERO.heroCorolla, label: 'Toyota Corolla tyres', pos: 'center 60%' },
+  { src: HERO.heroSportage, label: 'Kia Sportage tyres' },
+  { src: HERO.heroTractor, label: 'Massey Ferguson tractor tyres', pos: 'center 30%' },
+  { src: HERO.heroCar, label: 'Car tyres', flip: true },
 ]
 const SLIDE_MS = 6500
 
 function Hero() {
   const words = ['Grip', 'the', 'road.']
   const [active, setActive] = useState(0)
+  // Download every slide photo up front so a slide never shows before its picture is ready.
+  useEffect(() => {
+    SLIDES.forEach((s) => { new Image().src = s.src })
+  }, [])
   useEffect(() => {
     const t = setInterval(() => setActive((n) => (n + 1) % SLIDES.length), SLIDE_MS)
     return () => clearInterval(t)
@@ -26,7 +31,7 @@ function Hero() {
     <section className="hero">
       <div className="hero__slides" aria-hidden="true">
         {SLIDES.map((s, k) => (
-          <div key={s.label} className={`hero__slide ${k === active ? 'is-active' : ''}`} style={{ backgroundImage: `url(${s.src})` }} />
+          <div key={s.label} className={`hero__slide ${k === active ? 'is-active' : ''}`} style={{ backgroundImage: `url(${s.src})`, backgroundPosition: s.pos, '--fx': s.flip ? -1 : 1, filter: s.bright ? `brightness(${s.bright}) contrast(1.08)` : undefined }} />
         ))}
       </div>
       <div className="hero__shade" aria-hidden="true" />
@@ -48,7 +53,7 @@ function Hero() {
             <span className="word word--accent" style={{ '--d': '.42s' }}>Own the field.</span>
           </h1>
           <p className="hero__lead" data-reveal style={{ '--delay': '.5s' }}>
-            Genuine <b>Servis</b>, <b>GTR</b> and <b>Panther</b> tyres for tractors, cars, motorcycles, rickshaws and light trucks.
+            Genuine <b>Servis</b>, <b>GTR</b> and <b>Panther</b> tyres for tractors, cars, SUVs, motorcycles, rickshaws, loaders and trucks.
             Tractor and farm tyre specialists with fair dealer prices and stock you can take home today.
           </p>
           <div className="hero__actions" data-reveal style={{ '--delay': '.6s' }}>
@@ -64,8 +69,6 @@ function Hero() {
       </div>
 
       <div className="hero__nav">
-        <span className="hero__count"><b>{String(active + 1).padStart(2, '0')}</b> / {String(SLIDES.length).padStart(2, '0')}</span>
-        <span className="hero__label" key={active}>{SLIDES[active].label}</span>
         <div className="hero__bars">
           {SLIDES.map((s, k) => (
             <button key={s.label} className={`hero__bar ${k === active ? 'is-active' : ''} ${k < active ? 'is-done' : ''}`} style={{ '--ms': `${SLIDE_MS}ms` }} onClick={() => setActive(k)} aria-label={`Show ${s.label}`}>
@@ -134,11 +137,13 @@ function BrandsSection() {
         <div className="brand-band__slash" aria-hidden="true" />
         <div className="container brand-band__inner">
           <div data-reveal>
-            <span className="eyebrow">Authorised dealer</span>
-            <h2 className="brand-band__title">Our official<br /><span className="accent">brands</span></h2>
-            <div className="brand-band__names">
+            <span className="eyebrow">Brands we sell</span>
+            <h2 className="brand-band__title">Authorised<br /><span className="accent">dealer of</span></h2>
+            <div className="brand-band__logos">
               {BRANDS.map((b) => (
-                <Link key={b.slug} to={`/brands/${b.slug}`} style={{ '--c': b.color }}>{b.name}</Link>
+                <Link key={b.slug} to={`/brands/${b.slug}`} style={{ '--c': b.color }} aria-label={`${b.name} tyres`}>
+                  <img src={LOGO[b.slug]} data-brand={b.slug} alt={b.name} />
+                </Link>
               ))}
             </div>
           </div>
@@ -151,8 +156,8 @@ function BrandsSection() {
               <Tilt key={b.slug} className="brand-card" style={{ '--c': b.color, '--delay': `${i * 0.1}s` }} data-reveal>
                 <Link to={`/brands/${b.slug}`} className="brand-card__link">
                   <div className="brand-card__shine" />
-                  <Photo src={BRAND_IMG[b.slug]} alt={`${b.name} tyres`} className="brand-card__media" />
-                  <span className="brand-card__word">{b.name}</span>
+                  <Product src={BRAND_IMG[b.slug]} alt={`${b.name} tyre`} className="brand-card__media" />
+                  <img src={LOGO[b.slug]} data-brand={b.slug} alt={b.name} className="brand-card__logo" />
                   <span className="brand-card__tag">{b.tagline}</span>
                   <p>{b.summary}</p>
                   <span className="brand-card__more">View {b.name} range <Icon name="arrow" size={16} /></span>
@@ -192,7 +197,16 @@ function WhySection() {
       <div className="container why__inner">
         <div className="why__visual" data-reveal>
           <div className="why__stack">
-            <Photo src={IMG.shopMechanic} alt="Tyre shop with wheels on the wall and a mechanic at work" className="why__photo" />
+            <div className="why__photo showcase">
+              <span className="showcase__glow" aria-hidden="true" />
+              {SHOWCASE.map((t, i) => (
+                <img key={t.brand} src={t.src} alt={t.alt} className={`showcase__tyre showcase__tyre--${i + 1}`} loading="lazy" />
+              ))}
+              <span className="showcase__floor" aria-hidden="true" />
+              <div className="showcase__logos">
+                {BRANDS.map((b) => <img key={b.slug} src={LOGO[b.slug]} alt={b.name} data-brand={b.slug} />)}
+              </div>
+            </div>
             <div className="why__badge">
               <strong>Genuine</strong>
               <span>Dealer-direct stock</span>

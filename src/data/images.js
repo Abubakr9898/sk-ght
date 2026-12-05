@@ -1,47 +1,69 @@
 // Site photography. Current files are free-licence Unsplash photos (unsplash.com/license).
 // Replace any of them with the client's own shop/stock photos by dropping a new file in
 // src/assets/img/ with the same name.
-import offroadTyre from '../assets/img/offroad-tyre.jpg'
-import carWheelDusk from '../assets/img/car-wheel-dusk.jpg'
 import motoSunset from '../assets/img/moto-sunset.jpg'
-import shopMechanic from '../assets/img/shop-mechanic.jpg'
-import shopInterior from '../assets/img/shop-interior.jpg'
 import stackAlloy from '../assets/img/stack-alloy.jpg'
 import stackGarage from '../assets/img/stack-garage.jpg'
 import stackTread from '../assets/img/stack-tread.jpg'
 import treadMacro from '../assets/img/tread-macro.jpg'
 import treadSide from '../assets/img/tread-side.jpg'
 import treadDark from '../assets/img/tread-dark.jpg'
-import suvTyre from '../assets/img/suv-tyre.jpg'
-import motoWheel from '../assets/img/moto-wheel.jpg'
-import tractorTyre from '../assets/img/tractor-tyre.jpg'
 import tractorPlough from '../assets/img/tractor-plough.jpg'
 import tractorRear from '../assets/img/tractor-rear.jpg'
-import tractorGreen from '../assets/img/tractor-green.jpg'
 import tractorTread from '../assets/img/tractor-tread.jpg'
 import tractorFront from '../assets/img/tractor-front.jpg'
 import tractorHay from '../assets/img/tractor-hay.jpg'
 import tractorSunset from '../assets/img/tractor-sunset.jpg'
-import tractorMud from '../assets/img/tractor-mud.jpg'
 
 export const IMG = {
-  offroadTyre, carWheelDusk, motoSunset, shopMechanic, shopInterior,
-  stackAlloy, stackGarage, stackTread, treadMacro, treadSide, treadDark, suvTyre, motoWheel,
-  tractorTyre, tractorPlough, tractorRear, tractorGreen, tractorTread, tractorFront, tractorHay, tractorSunset, tractorMud,
+  motoSunset,
+  stackAlloy, stackGarage, stackTread, treadMacro, treadSide, treadDark,
+  tractorPlough, tractorRear, tractorTread, tractorFront, tractorHay, tractorSunset,
 }
 
+// Official brand logos and product shots (from servistyres.com, gtr.com.pk, panthertyres.com).
+import servisLogo from '../assets/brands/servis-logo.png'
+import gtrLogo from '../assets/brands/gtr-logo.png'
+import pantherLogo from '../assets/brands/panther-logo.png'
+import pantherJandaar from '../assets/brands/panther-jandaar.webp'
+import gtrCutout from '../assets/brands/gtr-thunder-max-cutout.webp'
+import heroCar from '../assets/hero/gtr-honda.webp'
+import heroTractor from '../assets/hero/tractor-mf-cane.webp'
+import tractorDusk from '../assets/hero/tractor-mf-dusk.webp'
+import heroPickup from '../assets/hero/gtr-jac.webp'
+import gtrCarRight from '../assets/hero/gtr-honda-flip.webp'
+// Real car photos: Pexels / Unsplash licence (number plates blurred).
+import heroHilux from '../assets/hero/hilux.webp'
+import heroCorolla from '../assets/hero/corolla.webp'
+import heroSportage from '../assets/hero/sportage.webp'
+
+export const HERO = { heroCar, heroTractor, heroPickup, heroHilux, heroCorolla, heroSportage }
+
+export const LOGO = { servis: servisLogo, gtr: gtrLogo, panther: pantherLogo }
+
+
+// Product shot for each RANGE id (file name = id).
+const products = import.meta.glob('../assets/products/*.webp', { eager: true, import: 'default' })
+export const PRODUCT = Object.fromEntries(
+  Object.entries(products).map(([path, url]) => [path.split('/').pop().replace('.webp', ''), url]),
+)
+
+export const SHOWCASE = [
+  { src: PRODUCT['servis-champion'], brand: 'servis', alt: 'Servis Champion tractor tyre' },
+  { src: pantherJandaar, brand: 'panther', alt: 'Panther Jaandar tyre' },
+  { src: gtrCutout, brand: 'gtr', alt: 'GTR BG Thunder Max car tyre on an alloy rim' },
+]
+
+// Main product tyre shown for each brand.
 export const BRAND_IMG = {
-  servis: tractorRear,
-  gtr: carWheelDusk,
-  panther: tractorGreen,
+  servis: PRODUCT['servis-champion'],
+  gtr: PRODUCT['gtr-thunder-max'],
+  panther: PRODUCT['panther-kisaan-dost'],
 }
 
-// Tyre range cards (keyed by RANGE id in site.js)
-export const RANGE_IMG = {
-  1: motoSunset, 2: motoWheel, 3: treadSide, 4: stackTread, 5: stackGarage, 6: stackAlloy,
-  7: carWheelDusk, 8: carWheelDusk, 9: suvTyre, 10: offroadTyre, 11: stackGarage, 12: treadMacro,
-  13: tractorTyre, 14: tractorMud, 15: tractorFront, 16: tractorHay,
-}
+// Big lifestyle banner per brand (brand pages).
+// Vehicle sits on the right so it isn't hidden behind the text.
+export const BRAND_BANNER = { servis: tractorRear, gtr: gtrCarRight, panther: tractorDusk }
 
 export const POST_IMG = {
   'how-to-read-tyre-size': treadSide,

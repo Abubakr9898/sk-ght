@@ -97,7 +97,7 @@ export function Footer() {
           </ul>
         </div>
         <div>
-          <h4>Our brands</h4>
+          <h4>Brands we sell</h4>
           <ul>
             {BRANDS.map((b) => (
               <li key={b.slug}><Link to={`/brands/${b.slug}`}>{b.name} Tyres</Link></li>

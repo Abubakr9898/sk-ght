@@ -6,7 +6,7 @@ import { Button, CtaBand, PageHero, Photo, SectionHead } from '../components/ui.
 export default function Services() {
   return (
     <>
-      <PageHero eyebrow="What we offer" title={<>One trusted <span className="accent">tyre dealer</span></>} text="From tractor and farm tyres to motorcycles and cars, we supply genuine Servis, GTR and Panther tyres at retail and wholesale prices in Gujrat." crumbs={[{ label: 'Services' }]} image={IMG.stackGarage} />
+      <PageHero eyebrow="What we offer" title={<>One trusted <span className="accent">tyre dealer</span></>} text="From tractor and farm tyres to cars, SUVs, motorcycles and trucks, we supply genuine Servis, GTR and Panther tyres at retail and wholesale prices in Gujrat." crumbs={[{ label: 'Services' }]} image={IMG.tractorFront} />
       <section className="section">
         <div className="container">
           <div className="service-list">

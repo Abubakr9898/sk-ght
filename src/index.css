@@ -305,7 +305,7 @@ p { margin: 0 0 1em; }
 .brand-card:hover .brand-card__more .icon { transform: translateX(6px); }
 
 /* ---------- Vehicles ---------- */
-.vehicle-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+.vehicle-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 14px; }
 .vehicle-tile {
   position: relative; overflow: hidden;
   display: flex; flex-direction: column; gap: 4px;
@@ -668,8 +668,8 @@ p { margin: 0 0 1em; }
 .hero__inner { grid-template-columns: 1fr; }
 .hero__copy { max-width: 760px; }
 .hero__slides { position: absolute; inset: 0; overflow: hidden; background: #000; }
-.hero__slide { position: absolute; inset: -2%; background: center / cover no-repeat; opacity: 0; transform: scale(1.14); transition: opacity 1.6s ease, transform 8s linear; }
-.hero__slide.is-active { opacity: 1; transform: scale(1.02); }
+.hero__slide { position: absolute; inset: -2%; background: center / cover no-repeat; opacity: 0; transform: scaleX(var(--fx, 1)) scale(1.14); transition: opacity 1.6s ease, transform 8s linear; }
+.hero__slide.is-active { opacity: 1; transform: scaleX(var(--fx, 1)) scale(1.02); }
 .hero__shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8, 8, 9, 0.94) 0%, rgba(8, 8, 9, 0.72) 38%, rgba(8, 8, 9, 0.2) 75%, rgba(8, 8, 9, 0.35) 100%), linear-gradient(0deg, var(--bg) 0%, rgba(10, 10, 11, 0) 32%), linear-gradient(180deg, rgba(10, 10, 11, 0.6) 0%, transparent 18%); }
 .hero__slash { position: absolute; right: 27%; top: -10%; bottom: -10%; width: 14px; background: var(--grad); transform: skewX(-18deg); box-shadow: 0 0 40px rgba(255, 200, 20, 0.5); opacity: 0.9; animation: slashIn 1.4s var(--ease) 0.3s both; }
 .hero__slash::after { content: ''; position: absolute; left: 40px; top: 0; bottom: 0; width: 4px; background: var(--grad); opacity: 0.6; }
@@ -727,7 +727,7 @@ p { margin: 0 0 1em; }
   .finder { grid-template-columns: 1fr 1fr; }
   .finder__title { grid-column: 1 / -1; }
   .finder__btn { grid-column: 1 / -1; }
-  .vehicle-grid { grid-template-columns: repeat(3, 1fr); }
+  .vehicle-grid { grid-template-columns: repeat(4, 1fr); }
   .footer__grid { grid-template-columns: 1fr 1fr; }
   .highlight-strip { grid-template-columns: 1fr 1fr; }
 }
@@ -805,3 +805,79 @@ p { margin: 0 0 1em; }
   .page-hero { min-height: 420px; padding: 90px 0 70px; }
   .page-hero::after { background: linear-gradient(0deg, var(--bg) 0%, rgba(10, 10, 11, 0.6) 45%, rgba(10, 10, 11, 0.8) 100%); }
 }
+
+/* ---------- Official product "studio" stage ---------- */
+.stage { position: relative; overflow: hidden; display: grid; place-items: center; background: radial-gradient(circle at 50% 42%, #ffffff 0%, #f1f2f5 45%, #d6d9df 100%); isolation: isolate; }
+.stage::before { content: ''; position: absolute; left: 50%; bottom: 7%; width: 62%; height: 9%; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, 0.28), transparent); z-index: 0; }
+.stage__ring { position: absolute; width: 78%; aspect-ratio: 1; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--c, #ffc814) 55%, transparent); box-shadow: 0 0 0 14px color-mix(in srgb, var(--c, #ffc814) 8%, transparent); opacity: 0.7; transition: transform 1s var(--ease), opacity 0.6s; }
+.stage__tyre { position: relative; z-index: 1; height: 86%; width: auto; max-width: 86%; object-fit: contain; mix-blend-mode: multiply; transition: transform 1s var(--ease); }
+.stage__logo { position: absolute; z-index: 2; left: 18px; bottom: 16px; height: 42px; width: auto; max-width: 42%; object-fit: contain; padding: 8px 12px; border-radius: 12px; background: #111114; box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.6); }
+.stage:hover .stage__tyre, a:hover .stage__tyre, .range-card:hover .stage__tyre, .brand-card:hover .stage__tyre { transform: scale(1.07) rotate(-4deg); }
+.stage:hover .stage__ring, a:hover .stage__ring, .range-card:hover .stage__ring, .brand-card:hover .stage__ring { transform: scale(1.08); opacity: 1; }
+
+.range-card__media.stage { height: 250px; }
+.range-card__media.stage::after { display: none; }
+.range-card__brand { padding: 7px 12px; background: #111114; border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); display: inline-flex; align-items: center; }
+.range-card__brand img { height: 20px; width: auto; display: block; }
+.brand-card__media.stage { height: 250px; }
+.brand-card__media.stage::after { display: none; }
+.brand-card__logo { position: relative; display: block; height: 58px; width: auto; max-width: 70%; object-fit: contain; object-position: left; margin-bottom: 6px; }
+
+.brand-band__logos { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+.brand-band__logos a { display: grid; place-items: center; height: 104px; min-width: 170px; padding: 14px 24px; border-radius: 20px; background: rgba(10, 10, 12, 0.72); border: 1px solid var(--line-2); backdrop-filter: blur(8px); transition: transform 0.45s var(--ease), border-color 0.3s, box-shadow 0.45s; }
+.brand-band__logos a:hover { transform: translateY(-6px); border-color: var(--c); box-shadow: 0 20px 40px -18px color-mix(in srgb, var(--c) 60%, transparent); }
+.brand-band__logos img { max-height: 72px; max-width: 160px; width: auto; object-fit: contain; }
+
+.brand-logo { display: block; height: 64px; width: auto; max-width: 240px; object-fit: contain; object-position: left; margin-bottom: 18px; }
+.brand-logo--lg { height: 88px; max-width: 300px; }
+.brand-row__photo.stage { aspect-ratio: 4 / 3.2; }
+.brand-row__photo.stage .stage__logo { height: 54px; }
+.brand-hero__photo.stage { aspect-ratio: 1; max-width: 460px; border-radius: 50%; border: 6px solid color-mix(in srgb, var(--c) 60%, #111); box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.95), 0 0 0 14px color-mix(in srgb, var(--c) 14%, transparent); }
+.brand-hero--photo { padding: 110px 0 80px; }
+.brand-hero--photo::before { content: ''; position: absolute; inset: -2%; background: var(--photo) center / cover no-repeat; animation: kenburns 24s ease-in-out infinite alternate; pointer-events: none; }
+.brand-hero--photo::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(8, 8, 9, 0.94) 0%, rgba(8, 8, 9, 0.75) 45%, rgba(8, 8, 9, 0.35) 100%), linear-gradient(0deg, var(--bg) 0%, transparent 35%); }
+.brand-hero--photo .brand-hero__bg { z-index: 1; }
+.brand-hero--photo .brand-hero__inner { z-index: 2; }
+.mini-brand__photo { display: grid; place-items: center; background: #0c0c0e; border: 1px solid var(--line-2); padding: 10px; }
+.mini-brand__photo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+@media (max-width: 640px) {
+  .brand-band__logos a { min-width: 0; flex: 1 1 40%; height: 86px; }
+  .brand-band__logos img { max-height: 56px; max-width: 120px; }
+  .brand-hero__photo.stage { max-width: 320px; margin-inline: auto; }
+  .brand-logo--lg { height: 68px; }
+}
+
+/* Panther's logo is a tall badge with small lettering: give it more room */
+img[data-brand="panther"].brand-card__logo { height: 84px; }
+.brand-band__logos img[data-brand="panther"] { max-height: 90px; }
+img[data-brand="panther"].brand-logo { height: 96px; }
+img[data-brand="panther"].brand-logo--lg { height: 120px; }
+.range-card__brand img[data-brand="panther"] { height: 30px; }
+.stage__logo[data-brand="panther"] { height: 66px; }
+@media (max-width: 640px) { .vehicle-tile:last-child:nth-child(odd) { grid-column: span 2; } }
+@media (max-width: 640px) { .hero__nav { display: none; } }
+
+/* ---------- Why: showroom of official tyres ---------- */
+.showcase { position: relative; overflow: hidden; isolation: isolate; background: radial-gradient(circle at 50% 58%, #ffffff 0%, #eef0f3 42%, #c9cdd4 100%); }
+
+.showcase__glow { position: absolute; left: 50%; top: 58%; width: 92%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; border: 2px solid rgba(255, 184, 20, 0.55); box-shadow: 0 0 0 16px rgba(255, 184, 20, 0.08); }
+.showcase__tyre { position: absolute; z-index: 1; mix-blend-mode: multiply; object-fit: contain; transition: transform 1s var(--ease); }
+.showcase__tyre--1 { width: 56%; left: -1%; bottom: 17%; }
+.showcase__tyre--2 { width: 56%; right: -1%; bottom: 17%; }
+.showcase__tyre--3 { width: 62%; left: 19%; bottom: 6%; z-index: 3; mix-blend-mode: normal; filter: drop-shadow(0 22px 24px rgba(0, 0, 0, 0.55)); }
+.showcase__floor { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: 24%; background: linear-gradient(180deg, #2a2b30 0%, #141417 55%, #0d0d10 100%); border-top: 2px solid var(--accent); box-shadow: 0 -18px 40px -10px rgba(0, 0, 0, 0.35), inset 0 10px 30px -12px rgba(255, 200, 20, 0.35); }
+.showcase__floor::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.04) 0 2px, transparent 2px 46px); transform: perspective(300px) rotateX(55deg); transform-origin: top; }
+.why__stack:hover .showcase__tyre--1 { transform: translateX(-8px) rotate(-3deg); }
+.why__stack:hover .showcase__tyre--2 { transform: translateX(8px) rotate(3deg); }
+.why__stack:hover .showcase__tyre--3 { transform: translateY(-8px) scale(1.03); }
+.showcase__logos { position: absolute; z-index: 3; top: 18px; left: 18px; right: 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 16px; background: #111114; box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.7); }
+.showcase__logos img { height: 30px; width: auto; max-width: 30%; object-fit: contain; }
+.showcase__logos img[data-brand="panther"] { height: 44px; }
+
+/* Brand page header: full photo, copy on the left, vehicle visible on the right */
+.brand-hero--photo { min-height: clamp(560px, 78vh, 760px); display: flex; align-items: center; }
+.brand-hero--photo .brand-hero__inner { grid-template-columns: minmax(0, 640px); }
+.brand-hero--photo::after { background: linear-gradient(90deg, rgba(8, 8, 9, 0.95) 0%, rgba(8, 8, 9, 0.78) 34%, rgba(8, 8, 9, 0.15) 64%, rgba(8, 8, 9, 0.05) 100%), linear-gradient(0deg, var(--bg) 0%, transparent 30%); }
+.brand-hero--photo .brand-hero__bg { opacity: 0.5; }
+@media (max-width: 640px) { .brand-hero--photo::after { background: linear-gradient(0deg, var(--bg) 0%, rgba(10, 10, 11, 0.7) 50%, rgba(10, 10, 11, 0.8) 100%); } }

@@ -13,12 +13,12 @@ const VALUES = [
 export default function About() {
   return (
     <>
-      <PageHero eyebrow="About us" title={<>Gujrat's home of <span className="accent">genuine tyres</span></>} text={`${SITE.name} helps drivers and riders across Gujrat find the right tyre at a fair price, backed by authorised brands and honest service.`} crumbs={[{ label: 'About' }]} image={IMG.shopInterior} />
+      <PageHero eyebrow="About us" title={<>Gujrat's home of <span className="accent">genuine tyres</span></>} text={`${SITE.name} helps drivers and riders across Gujrat find the right tyre at a fair price, as an authorised dealer of Servis, GTR and Panther, with honest service.`} crumbs={[{ label: 'About' }]} image={IMG.stackGarage} />
 
       <section className="section">
         <div className="container about-intro">
           <div className="about-intro__visual" data-reveal>
-            <Photo src={IMG.shopInterior} alt="Inside a tyre shop" className="about-intro__frame" />
+            <Photo src={IMG.tractorRear} alt="Tractor on deep-lug rear tyres in a field" className="about-intro__frame" />
             <div className="about-intro__tag">
               <strong>SK-GTH</strong>
               <span>Gujrat · Pakistan</span>

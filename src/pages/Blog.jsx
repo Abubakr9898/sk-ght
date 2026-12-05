@@ -68,7 +68,7 @@ export function BlogPost({ slug }) {
           </article>
           <aside className="article-aside" data-reveal>
             <div className="aside-card">
-              <Photo src={IMG.shopMechanic} alt="" className="aside-card__photo" />
+              <Photo src={IMG.stackGarage} alt="" className="aside-card__photo" />
               <h4>Need help choosing?</h4>
               <p>Send us your tyre size or vehicle model and we will suggest the best options.</p>
               <Link to="/contact" className="btn btn--primary btn--sm"><span>Ask an expert</span></Link>

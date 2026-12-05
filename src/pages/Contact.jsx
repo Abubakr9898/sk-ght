@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { BRANDS, FAQ, SITE, VEHICLES, waLink } from '../data/site.js'
+import { IMG } from '../data/images.js'
 import Icon, { WhatsAppIcon } from '../components/Icon.jsx'
 import { PageHero, SectionHead } from '../components/ui.jsx'
 
@@ -41,7 +42,7 @@ export default function Contact() {
 
   return (
     <>
-      <PageHero eyebrow="Contact" title={<>Let's get you <span className="accent">rolling</span></>} text="Send your tyre size or vehicle model and we'll reply with options and prices, usually within minutes." crumbs={[{ label: 'Contact' }]} />
+      <PageHero eyebrow="Contact" title={<>Let's get you <span className="accent">rolling</span></>} text="Send your tyre size or vehicle model and we'll reply with options and prices, usually within minutes." crumbs={[{ label: 'Contact' }]} image={IMG.tractorPlough} />
       <section className="section section--tight">
         <div className="container contact">
           <div className="contact__info">

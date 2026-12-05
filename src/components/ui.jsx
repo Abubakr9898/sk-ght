@@ -110,9 +110,9 @@ export function SectionHead({ eyebrow, title, text, center = false }) {
   )
 }
 
-export function PageHero({ eyebrow, title, text, crumbs = [], children }) {
+export function PageHero({ eyebrow, title, text, crumbs = [], image = IMG.tractorTread, children }) {
   return (
-    <section className="page-hero" style={{ '--photo': `url(${IMG.tractorTread})` }}>
+    <section className="page-hero" style={{ '--photo': `url(${image})` }}>
       <div className="page-hero__lines" aria-hidden="true">
         {Array.from({ length: 6 }, (_, i) => <span key={i} style={{ '--i': i }} />)}
       </div>
@@ -135,20 +135,22 @@ export function PageHero({ eyebrow, title, text, crumbs = [], children }) {
   )
 }
 
-export function CtaBand() {
+export function CtaBand({ image = IMG.stackGarage }) {
   return (
-    <section className="cta-band">
-      <div className="container cta-band__inner" data-reveal style={{ '--photo': `url(${IMG.treadDark})` }}>
-        <div className="cta-band__skid" aria-hidden="true" />
-        <div>
+    <section className="cta-split">
+      <div className="cta-split__photo" style={{ '--photo': `url(${image})` }} aria-hidden="true" />
+      <div className="cta-split__slash" aria-hidden="true" />
+      <div className="container cta-split__inner">
+        <div className="cta-split__content" data-reveal>
           <span className="eyebrow">Ready to roll?</span>
-          <h2 className="h2">Get the right tyres today.<br />Retail &amp; wholesale prices.</h2>
-        </div>
-        <div className="cta-band__actions">
-          <Button href={waLink('Hi SK Ellahi, I need a tyre quote.')} variant="primary" icon={null}>
-            <WhatsAppIcon size={18} /> WhatsApp quote
-          </Button>
-          <Button to="/contact" variant="ghost">Visit the shop</Button>
+          <h2 className="h2">Get the right tyres today.<br /><span className="accent">Retail &amp; wholesale prices.</span></h2>
+          <p className="lead">Send your tyre size or vehicle on WhatsApp. We reply with options, prices and stock, usually within minutes.</p>
+          <div className="cta-split__actions">
+            <Button href={waLink('Hi SK Ellahi, I need a tyre quote.')} variant="primary" icon={null}>
+              <WhatsAppIcon size={18} /> WhatsApp quote
+            </Button>
+            <Button to="/contact" variant="ghost">Visit the shop</Button>
+          </div>
         </div>
       </div>
     </section>

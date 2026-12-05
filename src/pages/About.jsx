@@ -13,7 +13,7 @@ const VALUES = [
 export default function About() {
   return (
     <>
-      <PageHero eyebrow="About us" title={<>Gujrat's home of <span className="accent">genuine tyres</span></>} text={`${SITE.name} helps drivers and riders across Gujrat find the right tyre at a fair price, backed by authorised brands and honest service.`} crumbs={[{ label: 'About' }]} />
+      <PageHero eyebrow="About us" title={<>Gujrat's home of <span className="accent">genuine tyres</span></>} text={`${SITE.name} helps drivers and riders across Gujrat find the right tyre at a fair price, backed by authorised brands and honest service.`} crumbs={[{ label: 'About' }]} image={IMG.shopInterior} />
 
       <section className="section">
         <div className="container about-intro">
@@ -87,7 +87,7 @@ export default function About() {
           </div>
         </div>
       </section>
-      <CtaBand />
+      <CtaBand image={IMG.tractorPlough} />
     </>
   )
 }

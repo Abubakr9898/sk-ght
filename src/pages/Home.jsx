@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, navigate } from '../router.jsx'
 import { BRANDS, VEHICLES, SERVICES, WHY, STEPS, STATS, POSTS, SITE } from '../data/site.js'
 import { IMG, BRAND_IMG } from '../data/images.js'
@@ -6,14 +6,35 @@ import Icon from '../components/Icon.jsx'
 import { Button, Counter, CtaBand, Marquee, Photo, SectionHead, Tilt } from '../components/ui.jsx'
 import { PostCard } from './Blog.jsx'
 
+const SLIDES = [
+  { src: IMG.tractorSunset, label: 'Tractor & farm tyres' },
+  { src: IMG.tractorTyre, label: 'Deep-lug rear tyres' },
+  { src: IMG.carWheelDusk, label: 'Car & SUV tyres' },
+  { src: IMG.motoSunset, label: 'Motorcycle tyres' },
+]
+const SLIDE_MS = 6500
+
 function Hero() {
   const words = ['Grip', 'the', 'road.']
+  const [active, setActive] = useState(0)
+  useEffect(() => {
+    const t = setInterval(() => setActive((n) => (n + 1) % SLIDES.length), SLIDE_MS)
+    return () => clearInterval(t)
+  }, [active])
+
   return (
     <section className="hero">
-      <div className="hero__bg" aria-hidden="true">
-        <div className="hero__grid" />
-        {Array.from({ length: 9 }, (_, i) => <span key={i} className="speedline" style={{ '--i': i }} />)}
+      <div className="hero__slides" aria-hidden="true">
+        {SLIDES.map((s, k) => (
+          <div key={s.label} className={`hero__slide ${k === active ? 'is-active' : ''}`} style={{ backgroundImage: `url(${s.src})` }} />
+        ))}
       </div>
+      <div className="hero__shade" aria-hidden="true" />
+      <div className="hero__bg" aria-hidden="true">
+        {Array.from({ length: 7 }, (_, i) => <span key={i} className="speedline" style={{ '--i': i }} />)}
+      </div>
+      <div className="hero__slash" aria-hidden="true" />
+
       <div className="container hero__inner">
         <div className="hero__copy">
           <span className="pill" data-reveal>
@@ -40,25 +61,19 @@ function Hero() {
             ))}
           </div>
         </div>
+      </div>
 
-        <div className="hero__visual">
-          <div className="hero__glow" />
-          <div className="hero__frame" aria-hidden="true" />
-          <Photo src={IMG.tractorTyre} alt="Tractor tyre with deep lugs on a farm" className="hero__photo" eager />
-          <Photo src={IMG.tractorPlough} alt="Tractor ploughing a field" className="hero__photo-sm" eager />
-          <div className="float-card float-card--a">
-            <span className="float-card__k">3</span>
-            <span>Authorised<br />brands</span>
-          </div>
-          <div className="float-card float-card--b">
-            <Icon name="shield" size={22} />
-            <span>Genuine &amp;<br />warranted</span>
-          </div>
+      <div className="hero__nav">
+        <span className="hero__count"><b>{String(active + 1).padStart(2, '0')}</b> / {String(SLIDES.length).padStart(2, '0')}</span>
+        <span className="hero__label" key={active}>{SLIDES[active].label}</span>
+        <div className="hero__bars">
+          {SLIDES.map((s, k) => (
+            <button key={s.label} className={`hero__bar ${k === active ? 'is-active' : ''} ${k < active ? 'is-done' : ''}`} style={{ '--ms': `${SLIDE_MS}ms` }} onClick={() => setActive(k)} aria-label={`Show ${s.label}`}>
+              <span />
+            </button>
+          ))}
         </div>
       </div>
-      <a href="#finder" className="scroll-cue" onClick={(e) => { e.preventDefault(); document.getElementById('finder')?.scrollIntoView({ behavior: 'smooth' }) }} aria-label="Scroll down">
-        <span />
-      </a>
     </section>
   )
 }
@@ -113,25 +128,41 @@ function Finder() {
 
 function BrandsSection() {
   return (
-    <section className="section">
-      <div className="container">
-        <SectionHead eyebrow="Authorised dealer" title={<>Three brands. <span className="accent">One trusted shop.</span></>} text="We are an official dealer for three of the most trusted tyre names on Pakistani roads. Every tyre is genuine and carries the full manufacturer warranty." />
-        <div className="brand-cards">
-          {BRANDS.map((b, i) => (
-            <Tilt key={b.slug} className="brand-card" style={{ '--c': b.color, '--delay': `${i * 0.1}s` }} data-reveal>
-              <Link to={`/brands/${b.slug}`} className="brand-card__link">
-                <div className="brand-card__shine" />
-                <Photo src={BRAND_IMG[b.slug]} alt={`${b.name} tyres`} className="brand-card__media" />
-                <span className="brand-card__word">{b.name}</span>
-                <span className="brand-card__tag">{b.tagline}</span>
-                <p>{b.summary}</p>
-                <span className="brand-card__more">View {b.name} range <Icon name="arrow" size={16} /></span>
-              </Link>
-            </Tilt>
-          ))}
+    <>
+      <section className="brand-band">
+        <div className="brand-band__photo" style={{ '--photo': `url(${IMG.stackTread})` }} aria-hidden="true" />
+        <div className="brand-band__slash" aria-hidden="true" />
+        <div className="container brand-band__inner">
+          <div data-reveal>
+            <span className="eyebrow">Authorised dealer</span>
+            <h2 className="brand-band__title">Our official<br /><span className="accent">brands</span></h2>
+            <div className="brand-band__names">
+              {BRANDS.map((b) => (
+                <Link key={b.slug} to={`/brands/${b.slug}`} style={{ '--c': b.color }}>{b.name}</Link>
+              ))}
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+      <section className="section section--tight-top">
+        <div className="container">
+          <div className="brand-cards">
+            {BRANDS.map((b, i) => (
+              <Tilt key={b.slug} className="brand-card" style={{ '--c': b.color, '--delay': `${i * 0.1}s` }} data-reveal>
+                <Link to={`/brands/${b.slug}`} className="brand-card__link">
+                  <div className="brand-card__shine" />
+                  <Photo src={BRAND_IMG[b.slug]} alt={`${b.name} tyres`} className="brand-card__media" />
+                  <span className="brand-card__word">{b.name}</span>
+                  <span className="brand-card__tag">{b.tagline}</span>
+                  <p>{b.summary}</p>
+                  <span className="brand-card__more">View {b.name} range <Icon name="arrow" size={16} /></span>
+                </Link>
+              </Tilt>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
   )
 }
 
@@ -189,7 +220,7 @@ function WhySection() {
 
 function StatsSection() {
   return (
-    <section className="stats">
+    <section className="stats" style={{ '--photo': `url(${IMG.treadDark})` }}>
       <div className="container stats__grid">
         {STATS.map((s, i) => (
           <div key={s.label} className="stat" data-reveal style={{ '--delay': `${i * 0.08}s` }}>

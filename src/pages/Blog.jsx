@@ -30,7 +30,7 @@ export default function Blog() {
   const [first, ...rest] = list
   return (
     <>
-      <PageHero eyebrow="Tyre talk" title="The SK Ellahi Blog" text="Straight-talking guides on tyre sizes, safety, maintenance and choosing the right tyre for Pakistani roads." crumbs={[{ label: 'Blog' }]} />
+      <PageHero eyebrow="Tyre talk" title="The SK Ellahi Blog" text="Straight-talking guides on tyre sizes, safety, maintenance and choosing the right tyre for Pakistani roads." crumbs={[{ label: 'Blog' }]} image={IMG.treadMacro} />
       <section className="section">
         <div className="container">
           <div className="chips" data-reveal>
@@ -55,7 +55,7 @@ export function BlogPost({ slug }) {
   const others = POSTS.filter((p) => p.slug !== slug).slice(0, 3)
   return (
     <>
-      <PageHero eyebrow={post.category} title={post.title} crumbs={[{ label: 'Blog', to: '/blog' }, { label: post.category }]}>
+      <PageHero eyebrow={post.category} title={post.title} crumbs={[{ label: 'Blog', to: '/blog' }, { label: post.category }]} image={POST_IMG[post.slug]}>
         <p className="post-meta">{fmt(post.date)} · {post.read} read · By SK Ellahi Team</p>
       </PageHero>
       <section className="section section--tight">

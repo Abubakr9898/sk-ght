@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import { navigate } from '../router.jsx'
 import { BRANDS, RANGE, VEHICLES, brandBySlug, vehicleBySlug, waLink } from '../data/site.js'
 import Icon, { WhatsAppIcon } from '../components/Icon.jsx'
-import { RANGE_IMG } from '../data/images.js'
+import { IMG, RANGE_IMG } from '../data/images.js'
 import { CtaBand, PageHero, Photo } from '../components/ui.jsx'
 
 const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '')
@@ -59,7 +59,7 @@ export default function Tyres({ query }) {
 
   return (
     <>
-      <PageHero eyebrow="Our range" title="Find your tyres" text="Browse Servis, GTR and Panther tyres by vehicle, brand or size. Stock changes daily, so message us to confirm your size and price." crumbs={[{ label: 'Tyres' }]} />
+      <PageHero eyebrow="Our range" title="Find your tyres" text="Browse Servis, GTR and Panther tyres by vehicle, brand or size. Stock changes daily, so message us to confirm your size and price." crumbs={[{ label: 'Tyres' }]} image={IMG.stackTread} />
       <section className="section section--tight">
         <div className="container">
           <div className="filters" data-reveal>

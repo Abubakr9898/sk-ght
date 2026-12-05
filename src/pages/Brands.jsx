@@ -1,6 +1,6 @@
 import { Link } from '../router.jsx'
 import { BRANDS, RANGE, vehicleBySlug, waLink } from '../data/site.js'
-import { BRAND_IMG } from '../data/images.js'
+import { IMG, BRAND_IMG } from '../data/images.js'
 import Icon, { WhatsAppIcon } from '../components/Icon.jsx'
 import { Button, CtaBand, PageHero, Photo, SectionHead } from '../components/ui.jsx'
 import { RangeCard } from './Tyres.jsx'
@@ -8,7 +8,7 @@ import { RangeCard } from './Tyres.jsx'
 export default function Brands() {
   return (
     <>
-      <PageHero eyebrow="Authorised dealer" title={<>Our <span className="accent">brands</span></>} text="SK Ellahi Tyre Shop is an official dealer of Servis, GTR and Panther in Gujrat. Genuine stock, full manufacturer warranty and the right advice for your vehicle." crumbs={[{ label: 'Brands' }]} />
+      <PageHero eyebrow="Authorised dealer" title={<>Our <span className="accent">brands</span></>} text="SK Ellahi Tyre Shop is an official dealer of Servis, GTR and Panther in Gujrat. Genuine stock, full manufacturer warranty and the right advice for your vehicle." crumbs={[{ label: 'Brands' }]} image={IMG.tractorRear} />
       <section className="section">
         <div className="container brand-rows">
           {BRANDS.map((b, i) => (
@@ -37,7 +37,7 @@ export default function Brands() {
           ))}
         </div>
       </section>
-      <CtaBand />
+      <CtaBand image={IMG.tractorGreen} />
     </>
   )
 }
@@ -108,7 +108,7 @@ export function BrandDetail({ slug }) {
           </div>
         </div>
       </section>
-      <CtaBand />
+      <CtaBand image={IMG.tractorGreen} />
     </>
   )
 }

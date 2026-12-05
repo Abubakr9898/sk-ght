@@ -8,7 +8,7 @@ import { PostCard } from './Blog.jsx'
 
 const SLIDES = [
   { src: HERO.heroHilux, label: 'Toyota Hilux tyres', bright: 1.45 },
-  { src: HERO.heroCorolla, label: 'Toyota Corolla tyres' },
+  { src: HERO.heroCorolla, label: 'Toyota Corolla tyres', mpos: '92% 50%' },
   { src: HERO.heroSportage, label: 'Kia Sportage tyres' },
   { src: HERO.heroTractor, label: 'Massey Ferguson tractor tyres' },
   { src: HERO.heroCar, label: 'Car tyres', flip: true },
@@ -31,7 +31,7 @@ function Hero() {
     <section className="hero">
       <div className="hero__slides" aria-hidden="true">
         {SLIDES.map((s, k) => (
-          <div key={s.label} className={`hero__slide ${k === active ? 'is-active' : ''}`} style={{ backgroundImage: `url(${s.src})`, backgroundPosition: s.pos, '--fx': s.flip ? -1 : 1, filter: s.bright ? `brightness(${s.bright}) contrast(1.08)` : undefined }} />
+          <div key={s.label} className={`hero__slide ${k === active ? 'is-active' : ''}`} style={{ backgroundImage: `url(${s.src})`, backgroundPosition: s.pos, '--fx': s.flip ? -1 : 1, '--mpos': s.mpos, filter: s.bright ? `brightness(${s.bright}) contrast(1.08)` : undefined }} />
         ))}
       </div>
       <div className="hero__shade" aria-hidden="true" />

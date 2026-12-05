@@ -871,8 +871,8 @@ img[data-brand="panther"].brand-logo--lg { height: 120px; }
 .why__stack:hover .showcase__tyre--1 { transform: translateX(-8px) rotate(-3deg); }
 .why__stack:hover .showcase__tyre--2 { transform: translateX(8px) rotate(3deg); }
 .why__stack:hover .showcase__tyre--3 { transform: translateY(-8px) scale(1.03); }
-.showcase__logos { position: absolute; z-index: 3; top: 18px; left: 18px; right: 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 16px; background: #111114; box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.7); }
-.showcase__logos img { height: 30px; width: auto; max-width: 30%; object-fit: contain; }
+.showcase__logos { position: absolute; z-index: 3; top: 18px; left: 18px; right: 18px; display: grid; grid-template-columns: repeat(3, 1fr); justify-items: center; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 16px; background: #111114; box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.7); }
+.showcase__logos img { height: 30px; width: auto; max-width: 100%; object-fit: contain; }
 .showcase__logos img[data-brand="panther"] { height: 44px; }
 
 /* Brand page header: full photo, copy on the left, vehicle visible on the right */
@@ -899,3 +899,18 @@ img[data-brand="panther"].brand-logo--lg { height: 120px; }
   .page-hero__lines { display: none; }
   .brand-hero--photo .brand-hero__bg { display: none; }
 }
+
+/* Phone fixes: Corolla framing, logos kept inside their boxes */
+@media (max-width: 640px) {
+  .hero__slide { background-position: var(--mpos, center) !important; }
+  .brand-band__logos img { max-height: 52px; max-width: 100%; }
+  .brand-band__logos img[data-brand="panther"] { max-height: 62px; }
+  .brand-band__logos a { padding: 10px 16px; overflow: hidden; }
+}
+
+/* Mobile menu: keep the WhatsApp button full size and clear of the floating chat button */
+.drawer { overflow-y: auto; padding-bottom: 32px; gap: 24px; }
+.drawer nav { flex-shrink: 0; }
+.drawer > .btn { flex-shrink: 0; min-height: 54px; justify-content: center; }
+@media (max-height: 760px) { .drawer nav a { font-size: 1.9rem; padding: 6px 0; } }
+body:has(.drawer.is-open) .wa-fab { opacity: 0; visibility: hidden; pointer-events: none; }

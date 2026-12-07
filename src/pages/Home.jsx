@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, navigate } from '../router.jsx'
 import { BRANDS, VEHICLES, SERVICES, WHY, STEPS, STATS, POSTS, SITE } from '../data/site.js'
 import { IMG, BRAND_IMG, HERO, LOGO, SHOWCASE, PRODUCT, VEHICLE_TYRE } from '../data/images.js'
@@ -27,8 +27,27 @@ function Hero() {
     return () => clearInterval(t)
   }, [active])
 
+  // Finger swipe changes slide on phones and tablets only (desktop keeps bars + autoplay).
+  const touch = useRef(null)
+  const onTouchStart = (e) => {
+    if (!window.matchMedia('(max-width: 1024px)').matches) return
+    const p = e.touches[0]
+    touch.current = { x: p.clientX, y: p.clientY }
+  }
+  const onTouchEnd = (e) => {
+    const start = touch.current
+    touch.current = null
+    if (!start) return
+    const p = e.changedTouches[0]
+    const dx = p.clientX - start.x
+    const dy = p.clientY - start.y
+    if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.3) return
+    const step = dx < 0 ? 1 : -1
+    setActive((n) => (n + step + SLIDES.length) % SLIDES.length)
+  }
+
   return (
-    <section className="hero">
+    <section className="hero" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
       <div className="hero__slides" aria-hidden="true">
         {SLIDES.map((s, k) => (
           <div key={s.label} className={`hero__slide ${k === active ? 'is-active' : ''}`} style={{ backgroundImage: `url(${s.src})`, backgroundPosition: s.pos, '--fx': s.flip ? -1 : 1, '--mpos': s.mpos, '--msrc': s.msrc ? `url(${s.msrc})` : undefined, filter: s.bright ? `brightness(${s.bright}) contrast(1.08)` : undefined }} />

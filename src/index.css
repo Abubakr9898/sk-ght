@@ -936,3 +936,4 @@ body:has(.drawer.is-open) .wa-fab { opacity: 0; visibility: hidden; pointer-even
   .page-hero::after { height: var(--mh, 60vw); }
 }
 @media (max-width: 640px) { .hero__slide[style*="--msrc"] { background-image: var(--msrc) !important; } }
+@media (max-width: 1024px) { .hero { touch-action: pan-y; } }

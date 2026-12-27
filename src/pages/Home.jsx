@@ -1,327 +1,124 @@
-import { useEffect, useRef, useState } from 'react'
-import { Link, navigate } from '../router.jsx'
-import { BRANDS, VEHICLES, SERVICES, WHY, STEPS, STATS, POSTS, SITE } from '../data/site.js'
-import { IMG, BRAND_IMG, HERO, LOGO, SHOWCASE, PRODUCT, VEHICLE_TYRE } from '../data/images.js'
+import { useEffect, useState } from 'react'
+import { Link } from '../router.jsx'
+import { BRANDS, POSTS, RANGE, VEHICLES, WHY, brandBySlug } from '../data/site.js'
+import { BRAND_IMG, HERO, PRODUCT, TYPE_IMG } from '../data/images.js'
+import { fullName, makesOf, modelById, tyresForSize } from '../data/vehicles.js'
 import Icon from '../components/Icon.jsx'
-import { Button, Counter, CtaBand, Marquee, Photo, SectionHead, Tilt, Product } from '../components/ui.jsx'
+import { BrandMark, CtaBand, SectionHead, TEL } from '../components/ui.jsx'
+import { BrandTile, CallButton, MakeTile, ModelCard, TyreCard, TyreFinder, VehiclePhoto } from '../components/shop.jsx'
+import { SliderNav, useSlider } from '../components/Slider.jsx'
 import { PostCard } from './Blog.jsx'
 
+const POPULAR_CARS = ['toyota-corolla', 'suzuki-alto', 'honda-civic', 'suzuki-mehran', 'honda-city', 'suzuki-cultus', 'kia-sportage', 'toyota-fortuner'].map(modelById)
+const WHY_ICONS = ['shield', 'wholesale', 'car', 'check']
+
+// Each slide's words must match its photo.
 const SLIDES = [
-  { src: HERO.heroHilux, label: 'Toyota Hilux tyres', bright: 1.45 },
-  { src: HERO.heroCorolla, label: 'Toyota Corolla tyres', pos: '100% 45%', msrc: HERO.heroCorollaMobile, mpos: '50% 50%' },
-  { src: HERO.heroSportage, label: 'Kia Sportage tyres' },
-  { src: HERO.heroTractor, label: 'Massey Ferguson tractor tyres' },
-  { src: HERO.heroCar, label: 'Car tyres', flip: true },
+  { id: 'haval', side: true, img: HERO.haval, small: HERO.havalMobile, title: 'Tyres for Haval H6 and Jolion', text: 'Choose your Haval to see its tyre size and call us for the price.', to: '/vehicles/haval', cta: 'See Haval tyres' },
+  { id: 'civic', img: HERO.civic, small: HERO.civicMobile, title: 'Tyres for every car', text: 'Mehran, Alto, City, Civic, Corolla and more. Choose your car to see its tyre size.', to: '/vehicles?kind=car', cta: 'Shop by car' },
+  { id: 'corolla', img: HERO.corolla, small: HERO.corollaMobile, title: 'Right size for your Corolla', text: 'See the tyre size and the tyres that fit your Toyota Corolla.', to: '/vehicles/toyota/corolla', cta: 'See Corolla tyres' },
+  { id: 'fortuner', side: true, img: HERO.fortuner, small: HERO.fortunerMobile, title: 'Tyres for Fortuner and SUVs', text: 'Fortuner, Prado, Sportage, Tucson and more. Choose a tyre made for big cars.', to: '/tyres?vehicle=suv', cta: 'See SUV tyres' },
+  { id: 'hilux', side: true, img: HERO.hilux, small: HERO.hiluxMobile, title: 'Tyres for Hilux and pickups', text: 'Strong tyres for the city and rough roads. See the size for your Hilux.', to: '/vehicles/toyota/hilux-revo', cta: 'See Hilux tyres' },
+  { id: 'mg', side: true, img: HERO.mg, small: HERO.mgMobile, title: 'Tyres for MG HS, ZS and more', text: 'Choose your MG to see its tyre size and call us for the price.', to: '/vehicles/mg', cta: 'See MG tyres' },
 ]
-const SLIDE_MS = 6500
 
 function Hero() {
-  const words = ['Grip', 'the', 'road.']
-  const [active, setActive] = useState(0)
-  // Download every slide photo up front so a slide never shows before its picture is ready.
+  const slider = useSlider(SLIDES.length, 4500)
+  const { at } = slider
+  // Load only the first photo with the page, then always the next one before it is needed.
+  const [ready, setReady] = useState(1)
   useEffect(() => {
-    SLIDES.forEach((s) => { new Image().src = window.innerWidth <= 640 && s.msrc ? s.msrc : s.src })
-  }, [])
-  useEffect(() => {
-    const t = setInterval(() => setActive((n) => (n + 1) % SLIDES.length), SLIDE_MS)
-    return () => clearInterval(t)
-  }, [active])
-
-  // Finger swipe changes slide on phones and tablets only (desktop keeps bars + autoplay).
-  const touch = useRef(null)
-  const onTouchStart = (e) => {
-    if (!window.matchMedia('(max-width: 1024px)').matches) return
-    const p = e.touches[0]
-    touch.current = { x: p.clientX, y: p.clientY }
-  }
-  const onTouchEnd = (e) => {
-    const start = touch.current
-    touch.current = null
-    if (!start) return
-    const p = e.changedTouches[0]
-    const dx = p.clientX - start.x
-    const dy = p.clientY - start.y
-    if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.3) return
-    const step = dx < 0 ? 1 : -1
-    setActive((n) => (n + step + SLIDES.length) % SLIDES.length)
-  }
-
-  return (
-    <section className="hero" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
-      <div className="hero__slides" aria-hidden="true">
-        {SLIDES.map((s, k) => (
-          <div key={s.label} className={`hero__slide ${k === active ? 'is-active' : ''}`} style={{ backgroundImage: `url(${s.src})`, backgroundPosition: s.pos, '--fx': s.flip ? -1 : 1, '--mpos': s.mpos, '--msrc': s.msrc ? `url(${s.msrc})` : undefined, filter: s.bright ? `brightness(${s.bright}) contrast(1.08)` : undefined }} />
-        ))}
-      </div>
-      <div className="hero__shade" aria-hidden="true" />
-      <div className="hero__bg" aria-hidden="true">
-        {Array.from({ length: 7 }, (_, i) => <span key={i} className="speedline" style={{ '--i': i }} />)}
-      </div>
-      <div className="hero__slash" aria-hidden="true" />
-
-      <div className="container hero__inner">
-        <div className="hero__copy">
-          <span className="pill" data-reveal>
-            <span className="pill__dot" /> Authorised dealer in {SITE.city}
-          </span>
-          <h1 className="hero__title">
-            {words.map((w, i) => (
-              <span key={w} className="word" style={{ '--d': `${i * 0.12}s` }}>{w}&nbsp;</span>
-            ))}
-            <br />
-            <span className="word word--accent" style={{ '--d': '.42s' }}>Own the field.</span>
-          </h1>
-          <p className="hero__lead" data-reveal style={{ '--delay': '.5s' }}>
-            Genuine <b>Servis</b>, <b>GTR</b> and <b>Panther</b> tyres for tractors, cars, SUVs, motorcycles, rickshaws, loaders and trucks.
-            Tractor and farm tyre specialists with fair dealer prices and stock you can take home today.
-          </p>
-          <div className="hero__actions" data-reveal style={{ '--delay': '.6s' }}>
-            <Button to="/tyres">Find your tyres</Button>
-            <Button to="/brands" variant="ghost" icon={null}>Explore brands</Button>
-          </div>
-          <div className="hero__trust" data-reveal style={{ '--delay': '.7s' }}>
-            {['100% genuine stock', 'Manufacturer warranty', 'Retail & wholesale'].map((t) => (
-              <span key={t}><Icon name="check" size={16} strokeWidth={2.4} /> {t}</span>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <div className="hero__nav">
-        <div className="hero__bars">
-          {SLIDES.map((s, k) => (
-            <button key={s.label} className={`hero__bar ${k === active ? 'is-active' : ''} ${k < active ? 'is-done' : ''}`} style={{ '--ms': `${SLIDE_MS}ms` }} onClick={() => setActive(k)} aria-label={`Show ${s.label}`}>
-              <span />
-            </button>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function Finder() {
-  const [vehicle, setVehicle] = useState('')
-  const [brand, setBrand] = useState('')
-  const [size, setSize] = useState('')
-  const go = (e) => {
-    e.preventDefault()
-    const q = new URLSearchParams()
-    if (vehicle) q.set('vehicle', vehicle)
-    if (brand) q.set('brand', brand)
-    if (size) q.set('size', size)
-    navigate(`/tyres${q.toString() ? `?${q}` : ''}`)
-  }
-  return (
-    <section id="finder" className="finder-wrap">
-      <div className="container">
-        <form className="finder" onSubmit={go} data-reveal>
-          <div className="finder__title">
-            <Icon name="search" size={26} />
-            <div>
-              <strong>Tyre finder</strong>
-              <span>Search our range in seconds</span>
-            </div>
-          </div>
-          <label className="field">
-            <span>Vehicle</span>
-            <select value={vehicle} onChange={(e) => setVehicle(e.target.value)}>
-              <option value="">Any vehicle</option>
-              {VEHICLES.map((v) => <option key={v.slug} value={v.slug}>{v.name}</option>)}
-            </select>
-          </label>
-          <label className="field">
-            <span>Brand</span>
-            <select value={brand} onChange={(e) => setBrand(e.target.value)}>
-              <option value="">All brands</option>
-              {BRANDS.map((b) => <option key={b.slug} value={b.slug}>{b.name}</option>)}
-            </select>
-          </label>
-          <label className="field">
-            <span>Size (optional)</span>
-            <input value={size} onChange={(e) => setSize(e.target.value)} placeholder="e.g. 185/65 R15 or 2.75-17" />
-          </label>
-          <button className="btn btn--primary finder__btn" type="submit"><span>Search</span><Icon name="arrow" size={18} /></button>
-        </form>
-      </div>
-    </section>
-  )
-}
-
-function BrandsSection() {
+    const t = setTimeout(() => setReady((n) => Math.max(n, at + 2)), 1200)
+    return () => clearTimeout(t)
+  }, [at])
   return (
     <>
-      <section className="brand-band">
-        <div className="brand-band__photo" style={{ '--photo': `url(${IMG.stackTread})` }} aria-hidden="true" />
-        <div className="brand-band__slash" aria-hidden="true" />
-        <div className="container brand-band__inner">
-          <div data-reveal>
-            <span className="eyebrow">Brands we sell</span>
-            <h2 className="brand-band__title">Authorised<br /><span className="accent">dealer of</span></h2>
-            <div className="brand-band__logos">
-              {BRANDS.map((b) => (
-                <Link key={b.slug} to={`/brands/${b.slug}`} style={{ '--c': b.color }} aria-label={`${b.name} tyres`}>
-                  <img src={LOGO[b.slug]} data-brand={b.slug} alt={b.name} />
-                </Link>
-              ))}
+      <section className="hero" aria-roledescription="carousel" aria-label="Tyres for every vehicle" {...slider.bind}>
+        <div className="hero__slides">
+          {SLIDES.map((s, i) => (
+            <div key={s.id} className={`hero__slide hero__slide--${s.id} ${s.side ? 'hero__slide--side' : ''} ${i === slider.at ? 'is-active' : ''}`} aria-hidden={i !== slider.at}>
+              <picture>
+                {(i < ready || i === at) && <>
+                  {s.small && <source media="(max-width: 760px)" srcSet={s.small} />}
+                  <img src={s.img} alt="" fetchPriority={i ? 'low' : 'high'} />
+                </>}
+              </picture>
+              <div className="container hero__text">
+                <h2>{s.title}</h2>
+                <p>{s.text}</p>
+                <div className="actions">
+                  <Link to={s.to} className="btn btn--primary">{s.cta} <Icon name="arrow" size={18} /></Link>
+                  <a href={TEL} className="btn btn--glass"><Icon name="phone" size={18} /> Call for price</a>
+                </div>
+              </div>
             </div>
-          </div>
+          ))}
         </div>
+        <div className="container hero__nav"><SliderNav slider={slider} labels={SLIDES.map((s) => s.title)} /></div>
       </section>
-      <section className="section section--tight-top">
-        <div className="container">
-          <div className="brand-cards">
-            {BRANDS.map((b, i) => (
-              <Tilt key={b.slug} className="brand-card" style={{ '--c': b.color, '--delay': `${i * 0.1}s` }} data-reveal>
-                <Link to={`/brands/${b.slug}`} className="brand-card__link">
-                  <div className="brand-card__shine" />
-                  <Product src={BRAND_IMG[b.slug]} alt={`${b.name} tyre`} className="brand-card__media" />
-                  <img src={LOGO[b.slug]} data-brand={b.slug} alt={b.name} className="brand-card__logo" />
-                  <span className="brand-card__tag">{b.tagline}</span>
-                  <p>{b.summary}</p>
-                  <span className="brand-card__more">View {b.name} range <Icon name="arrow" size={16} /></span>
-                </Link>
-              </Tilt>
-            ))}
-          </div>
-        </div>
+      <section className="container finder-wrap">
+        <h1>Find the right tyres for your car</h1>
+        <TyreFinder />
       </section>
     </>
   )
 }
 
-function VehiclesSection() {
-  return (
-    <section className="section section--alt">
-      <div className="container">
-        <SectionHead eyebrow="Shop by vehicle" title="Tyres for every ride" text="From tractors in the field to a daily motorcycle, we stock the sizes people in Gujrat use every day." center />
-        <div className="vehicle-grid">
-          {VEHICLES.map((v, i) => (
-            <Link key={v.slug} to={`/tyres?vehicle=${v.slug}`} className="vehicle-tile" data-reveal style={{ '--delay': `${i * 0.07}s` }}>
-              <span className="vehicle-tile__media">
-                <img src={PRODUCT[VEHICLE_TYRE[v.slug]]} alt="" loading="lazy" decoding="async" />
-                <span className="vehicle-tile__icon"><Icon name={v.icon} size={22} strokeWidth={1.8} /></span>
-              </span>
-              <strong>{v.name}</strong>
-              <span>{v.blurb}</span>
-              <Icon name="arrow" size={18} className="vehicle-tile__arrow" />
-            </Link>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
+const FEATURED = [['gtr-thunder-max', 'toyota-corolla'], ['michelin-primacy-5', 'honda-civic'], ['yokohama-ae61', 'kia-sportage'], ['dunlop-lm705', 'suzuki-swift'], ['yokohama-es32', 'suzuki-cultus'], ['continental-lx2', 'toyota-fortuner']]
+  .map(([id, car]) => ({ item: RANGE.find((r) => r.id === id), ...modelById(car) }))
 
-function WhySection() {
+// One tyre at a time, big, with a car it fits.
+function FeaturedTyres() {
+  const slider = useSlider(FEATURED.length, 5000)
   return (
-    <section className="section why">
-      <div className="container why__inner">
-        <div className="why__visual" data-reveal>
-          <div className="why__stack">
-            <div className="why__photo showcase">
-              <span className="showcase__glow" aria-hidden="true" />
-              {SHOWCASE.map((t, i) => (
-                <img key={t.brand} src={t.src} alt={t.alt} className={`showcase__tyre showcase__tyre--${i + 1}`} loading="lazy" />
-              ))}
-              <span className="showcase__floor" aria-hidden="true" />
-              <div className="showcase__logos">
-                {BRANDS.map((b) => <img key={b.slug} src={LOGO[b.slug]} alt={b.name} data-brand={b.slug} />)}
-              </div>
-            </div>
-            <div className="why__badge">
-              <strong>Genuine</strong>
-              <span>Dealer-direct stock</span>
-            </div>
-          </div>
-        </div>
-        <div>
-          <SectionHead eyebrow="Why SK Ellahi" title={<>Tyres you can <span className="accent">trust</span>, advice you can count on.</>} />
-          <div className="why__list">
-            {WHY.map((w, i) => (
-              <div key={w.title} className="why__item" data-reveal style={{ '--delay': `${i * 0.08}s` }}>
-                <span className="why__num">0{i + 1}</span>
-                <div>
-                  <h3>{w.title}</h3>
-                  <p>{w.text}</p>
+    <section className="section section--soft">
+      <div className="container">
+        <SectionHead title="Featured tyres" text="Good picks for popular cars." />
+        <div className="featured" aria-roledescription="carousel" aria-label="Featured tyres" {...slider.bind}>
+          <div className="featured__slides">
+            {FEATURED.map(({ item, make, model }, i) => {
+              const b = brandBySlug(item.brand)
+              const size = model.sizes.map((s) => s.size).find((s) => tyresForSize(s, model.vehicle).includes(item))
+              return (
+                <div key={item.id} className={`featured__slide ${i === slider.at ? 'is-active' : i === slider.from ? 'is-leaving' : ''}`} style={{ '--dir': slider.dir }} aria-hidden={i !== slider.at}>
+                  <Link to={`/tyre/${item.id}`} className="featured__tyre" tabIndex={-1} aria-label={`${b.name} ${item.title}`}><img src={PRODUCT[item.id]} alt="" /></Link>
+                  <div className="featured__text">
+                    <BrandMark brand={b} />
+                    <h3>{item.title}</h3>
+                    <p>{item.use}. {item.sizes.length > 1 ? `Comes in ${item.sizes.length} sizes.` : `Size ${item.sizes[0]}.`}</p>
+                    <div className="actions">
+                      <CallButton />
+                      <Link to={`/tyre/${item.id}?size=${encodeURIComponent(size)}`} className="btn btn--line">See details</Link>
+                    </div>
+                  </div>
+                  <Link to={`/vehicles/${make.slug}/${model.slug}`} className="featured__car">
+                    <VehiclePhoto model={model} />
+                    <span>Fits <b>{fullName(make, model)}</b><br />Size {size}</span>
+                  </Link>
                 </div>
-              </div>
-            ))}
+              )
+            })}
           </div>
+          <SliderNav slider={slider} labels={FEATURED.map((f) => f.item.title)} />
         </div>
       </div>
     </section>
   )
 }
 
-function StatsSection() {
-  return (
-    <section className="stats" style={{ '--photo': `url(${IMG.treadDark})` }}>
-      <div className="container stats__grid">
-        {STATS.map((s, i) => (
-          <div key={s.label} className="stat" data-reveal style={{ '--delay': `${i * 0.08}s` }}>
-            <strong><Counter value={s.value} suffix={s.suffix} /></strong>
-            <span>{s.label}</span>
-          </div>
-        ))}
-      </div>
-    </section>
-  )
-}
-
-function ServicesSection() {
+function PopularTyres() {
+  const [tab, setTab] = useState('car')
+  // Mix the brands so one brand does not fill the row.
+  const list = RANGE.filter((r) => r.vehicle === tab)
+  const mixed = [0, 1, 2, 3].flatMap((n) => BRANDS.map((b) => list.filter((r) => r.brand === b.slug)[n])).filter(Boolean).slice(0, 8)
   return (
     <section className="section">
       <div className="container">
-        <div className="split-head">
-          <SectionHead eyebrow="What we offer" title="Retail, wholesale & expert advice" />
-          <Button to="/services" variant="ghost">What we offer</Button>
+        <SectionHead title="Popular tyres" to={`/tyres?vehicle=${tab}`} />
+        <div className="chips">
+          {VEHICLES.map((v) => <button key={v.slug} type="button" aria-pressed={tab === v.slug} className={`chip ${tab === v.slug ? 'is-active' : ''}`} onClick={() => setTab(v.slug)}>{v.name}</button>)}
         </div>
-        <div className="service-grid">
-          {SERVICES.map((s, i) => (
-            <div key={s.title} className="service-card" data-reveal style={{ '--delay': `${i * 0.06}s` }}>
-              <span className="service-card__icon"><Icon name={s.icon} size={28} /></span>
-              <h3>{s.title}</h3>
-              <p>{s.text}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function StepsSection() {
-  return (
-    <section className="section section--alt">
-      <div className="container">
-        <SectionHead eyebrow="How it works" title="New tyres in three easy steps" center />
-        <div className="steps">
-          <div className="steps__road" aria-hidden="true"><span /></div>
-          {STEPS.map((s, i) => (
-            <div key={s.n} className="step" data-reveal style={{ '--delay': `${i * 0.15}s` }}>
-              <span className="step__n">{s.n}</span>
-              <h3>{s.title}</h3>
-              <p>{s.text}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function BlogSection() {
-  return (
-    <section className="section">
-      <div className="container">
-        <div className="split-head">
-          <SectionHead eyebrow="Tyre talk" title="Tyre guides & tips" />
-          <Button to="/blog" variant="ghost">Read the blog</Button>
-        </div>
-        <div className="post-grid">
-          {POSTS.slice(0, 3).map((p, i) => <PostCard key={p.slug} post={p} delay={i * 0.08} />)}
-        </div>
+        <div className="grid grid--tyres">{mixed.map((r) => <TyreCard key={r.id} item={r} />)}</div>
       </div>
     </section>
   )
@@ -331,15 +128,51 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <Finder />
-      <Marquee items={['Servis', 'GTR', 'Panther', 'Tractor tyres', 'Genuine stock', 'Gujrat']} />
-      <BrandsSection />
-      <VehiclesSection />
-      <WhySection />
-      <StatsSection />
-      <ServicesSection />
-      <StepsSection />
-      <BlogSection />
+      <section className="section">
+        <div className="container">
+          <SectionHead title="Shop by car company" text="Choose your company, then your car." to="/vehicles?kind=car" more="See all cars" />
+          <div className="grid grid--makes">
+            {makesOf('car').slice(0, 14).map((m) => <MakeTile key={m.slug} make={m} />)}
+            <Link to="/vehicles?kind=car" className="make-tile make-tile--ask"><Icon name="car" size={30} /><strong>All {makesOf('car').length} companies</strong><span>Jetour, Peugeot, Isuzu and more</span></Link>
+          </div>
+        </div>
+      </section>
+      <section className="section section--soft">
+        <div className="container">
+          <SectionHead title="Popular cars" text="Tap your car to see its tyre size and tyres." />
+          <div className="grid grid--models">{POPULAR_CARS.map(({ make, model }) => <ModelCard key={model.id} make={make} model={model} />)}</div>
+        </div>
+      </section>
+      <FeaturedTyres />
+      <PopularTyres />
+      <section className="section section--soft">
+        <div className="container">
+          <SectionHead title="Shop by tyre brand" to="/brands" more="All brands" />
+          <div className="grid grid--brands">{BRANDS.map((b) => <BrandTile key={b.slug} brand={b} img={BRAND_IMG[b.slug]} />)}</div>
+        </div>
+      </section>
+      <section className="section">
+        <div className="container">
+          <SectionHead title="Bikes, trucks and tractors" text="We have tyres for other vehicles too." />
+          <div className="grid grid--types">
+            {VEHICLES.filter((v) => TYPE_IMG[v.slug]).map((v) => (
+              <Link key={v.slug} to={`/tyres?vehicle=${v.slug}`} className="type-tile"><img src={TYPE_IMG[v.slug]} alt="" loading="lazy" decoding="async" /><strong>{v.plural}</strong></Link>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="section section--soft">
+        <div className="container">
+          <SectionHead title="Why buy from SK Ellahi?" />
+          <div className="grid grid--why">{WHY.map((w, i) => <div key={w.title} className="info"><Icon name={WHY_ICONS[i]} size={28} /><h3>{w.title}</h3><p>{w.text}</p></div>)}</div>
+        </div>
+      </section>
+      <section className="section">
+        <div className="container">
+          <SectionHead title="Tyre tips" to="/blog" />
+          <div className="grid grid--posts">{POSTS.slice(1, 4).map((p) => <PostCard key={p.slug} post={p} />)}</div>
+        </div>
+      </section>
       <CtaBand />
     </>
   )

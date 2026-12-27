@@ -1,7 +1,7 @@
 # SK Ellahi Tyre Shop — sk-gth
 
-Website for SK Ellahi Tyre Shop, Gujrat: authorised dealer of Servis, GTR and Panther tyres.
-React + Vite, no other runtime dependencies. Hash routing (`/#/brands`), so it works on any static host.
+Website for SK Ellahi Tyre Shop: authorised dealer of Servis, GTR and Panther tyres.
+React + Vite, no other runtime dependencies. The build saves every page as its own HTML file, so Google can read them all.
 
 ## Run
 
@@ -11,6 +11,11 @@ npm install
 npm run dev    # local dev server
 npm run build  # production build in dist/
 ```
+
+## Own domain
+
+The live site is at `/sk-ght/` on GitHub Pages. For the shop's own domain, build with
+`BASE_PATH=/ SITE_ORIGIN=https://the-domain npm run build` (set both in `.github/workflows/deploy.yml`).
 
 ## Where to change things
 

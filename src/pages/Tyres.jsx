@@ -1,114 +1,100 @@
 import { useMemo } from 'react'
 import { navigate } from '../router.jsx'
 import { BRANDS, RANGE, VEHICLES, brandBySlug, vehicleBySlug, waLink } from '../data/site.js'
+import { rimOf, searchModels, searchTyres } from '../data/vehicles.js'
 import Icon, { WhatsAppIcon } from '../components/Icon.jsx'
-import { IMG, PRODUCT, LOGO, VEHICLE_PHOTO, VEHICLE_PHOTO_MOBILE } from '../data/images.js'
-import { CtaBand, PageHero, Product } from '../components/ui.jsx'
+import { CtaBand, PageHead } from '../components/ui.jsx'
+import Select from '../components/Select.jsx'
+import { ModelCard, TyreCard } from '../components/shop.jsx'
 
-const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '')
+const RIMS = [...new Set(RANGE.flatMap((r) => r.sizes.map(rimOf)))].sort((a, b) => a - b)
 
-export function RangeCard({ item, delay = 0 }) {
-  const b = brandBySlug(item.brand)
-  const v = vehicleBySlug(item.vehicle)
+function Filter({ label, value, options, onPick }) {
   return (
-    <article className="range-card" style={{ '--c': b.color, '--delay': `${delay}s` }} data-reveal>
-      <Product src={PRODUCT[item.id]} alt={`${b.name} ${item.title} tyre`} className="range-card__media">
-        <span className="range-card__brand"><img src={LOGO[b.slug]} data-brand={b.slug} alt={b.name} /></span>
-      </Product>
-      <div className="range-card__body">
-        <span className="range-card__vehicle"><Icon name={v.icon} size={16} /> {v.name}</span>
-        <h3>{item.title}</h3>
-        <dl>
-          <div><dt>Type</dt><dd>{item.type}</dd></div>
-          <div><dt>Best for</dt><dd>{item.use}</dd></div>
-        </dl>
-        <div className="sizes">
-          {item.sizes.map((s) => <span key={s}>{s}</span>)}
-        </div>
-        <a className="btn btn--outline btn--sm" href={waLink(`Hi SK Ellahi, I want a price for ${b.name} ${item.title}. Size: `)} target="_blank" rel="noreferrer">
-          <WhatsAppIcon size={16} /> <span>Ask for price</span>
-        </a>
-      </div>
-    </article>
+    <fieldset className="side-filter">
+      <legend>{label}</legend>
+      {[{ value: '', label: 'All' }, ...options].map((o) => (
+        <button key={o.value} type="button" aria-pressed={value === o.value} className={value === o.value ? 'is-active' : ''} onClick={() => onPick(o.value)}>
+          <span>{o.label}</span>{o.count !== undefined && <em>{o.count}</em>}
+        </button>
+      ))}
+    </fieldset>
   )
 }
 
 export default function Tyres({ query }) {
   const vehicle = query.vehicle || ''
   const brand = query.brand || ''
-  const size = query.size || ''
+  const rim = query.rim || ''
+  const q = query.q || ''
   const v = vehicle ? vehicleBySlug(vehicle) : null
+  const b = brand ? brandBySlug(brand) : null
 
   const setQ = (patch) => {
-    const q = new URLSearchParams({ vehicle, brand, size, ...patch })
-    ;[...q.keys()].forEach((k) => !q.get(k) && q.delete(k))
-    const s = q.toString()
-    history.replaceState(null, '', `#/tyres${s ? `?${s}` : ''}`)
-    window.dispatchEvent(new HashChangeEvent('hashchange'))
+    const p = new URLSearchParams({ vehicle, brand, rim, q, ...patch })
+    ;[...p.keys()].forEach((k) => !p.get(k) && p.delete(k))
+    const s = p.toString()
+    navigate(`/tyres${s ? `?${s}` : ''}`, { replace: true })
   }
 
-  const list = useMemo(
-    () =>
-      RANGE.filter(
-        (r) =>
-          (!vehicle || r.vehicle === vehicle) &&
-          (!brand || r.brand === brand) &&
-          (!size || r.sizes.some((s) => norm(s).includes(norm(size)))),
-      ),
-    [vehicle, brand, size],
-  )
+  const match = (r, skip) =>
+    (skip === 'vehicle' || !vehicle || r.vehicle === vehicle) &&
+    (skip === 'brand' || !brand || r.brand === brand) &&
+    (skip === 'rim' || !rim || r.sizes.some((s) => String(rimOf(s)) === rim))
+  const found = useMemo(() => searchTyres(RANGE, q), [q])
+  const count = (skip, test) => found.filter((r) => match(r, skip) && test(r)).length
+  const list = found.filter((r) => match(r))
+  const models = useMemo(() => searchModels(q).slice(0, 8), [q])
+  const active = [
+    v && { k: 'vehicle', label: v.name },
+    b && { k: 'brand', label: b.name },
+    rim && { k: 'rim', label: `${rim} inch rim` },
+    q && { k: 'q', label: `"${q}"` },
+  ].filter(Boolean)
+  const title = b ? (v ? `${b.name} ${v.plural.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}` : `${b.name} tyres`) : v ? v.plural : 'All tyres'
 
   return (
     <>
-      <PageHero key={vehicle || 'all'} eyebrow={v ? 'Shop by vehicle' : 'Our range'} title={v ? `${v.name} tyres` : 'Find your tyres'} text="Browse Servis, GTR and Panther tyres by vehicle, brand or size. Stock changes daily, so message us to confirm your size and price." crumbs={[{ label: 'Tyres' }]} image={VEHICLE_PHOTO[vehicle] || IMG.stackTread} mobileImage={VEHICLE_PHOTO_MOBILE[vehicle]?.src} mobileHeight={VEHICLE_PHOTO_MOBILE[vehicle]?.height} />
-      <section className="section section--tight">
-        <div className="container">
-          <div className="filters" data-reveal>
-            <div className="filters__group">
-              <span className="filters__label">Vehicle</span>
-              <div className="chips">
-                <button className={`chip ${!vehicle ? 'is-active' : ''}`} onClick={() => setQ({ vehicle: '' })}>All</button>
-                {VEHICLES.map((v) => (
-                  <button key={v.slug} className={`chip ${vehicle === v.slug ? 'is-active' : ''}`} onClick={() => setQ({ vehicle: v.slug })}>
-                    <Icon name={v.icon} size={16} /> {v.name}
-                  </button>
-                ))}
+      <PageHead title={title} text="Choose your vehicle, brand or rim size. Call us for today's price." crumbs={v || b ? [{ label: 'All tyres', to: '/tyres' }, { label: title }] : [{ label: 'All tyres' }]} />
+      <section className="section section--first">
+        <div className="container catalog">
+          <details className="catalog__side" open={(typeof window !== 'undefined' && window.innerWidth > 960) || undefined}>
+            <summary><Icon name="filter" size={18} /> Filters{active.length ? ` (${active.length})` : ''}</summary>
+            <Filter label="Vehicle" value={vehicle} onPick={(x) => setQ({ vehicle: x })} options={VEHICLES.map((x) => ({ value: x.slug, label: x.name, count: count('vehicle', (r) => r.vehicle === x.slug) }))} />
+            <Filter label="Brand" value={brand} onPick={(x) => setQ({ brand: x })} options={BRANDS.map((x) => ({ value: x.slug, label: x.name, count: count('brand', (r) => r.brand === x.slug) }))} />
+            <Select label="Rim size" value={rim} options={[{ value: '', label: 'All rim sizes' }, ...RIMS.map((x) => ({ value: String(x), label: `${x} inch` }))]} onChange={(x) => setQ({ rim: x })} />
+          </details>
+
+          <div className="catalog__main">
+            <label className="search">
+              <Icon name="search" size={18} />
+              <input value={q} onChange={(e) => setQ({ q: e.target.value })} placeholder="Search car, tyre size or brand" aria-label="Search tyres" />
+            </label>
+            {models.length > 0 && (
+              <div className="model-hits">
+                <h2>Vehicles that match "{q}"</h2>
+                <div className="grid grid--models">{models.map(({ make, model }) => <ModelCard key={model.id} make={make} model={model} />)}</div>
               </div>
+            )}
+            <div className="catalog__bar">
+              <p className="results-count" role="status">{list.length} {list.length === 1 ? 'tyre' : 'tyres'} found</p>
+              {active.map((a) => <button key={a.k} type="button" className="tag-x" onClick={() => setQ({ [a.k]: '' })} aria-label={`Remove filter ${a.label}`}>{a.label} <Icon name="close" size={14} /></button>)}
             </div>
-            <div className="filters__row">
-              <div className="filters__group">
-                <span className="filters__label">Brand</span>
-                <div className="chips">
-                  <button className={`chip ${!brand ? 'is-active' : ''}`} onClick={() => setQ({ brand: '' })}>All</button>
-                  {BRANDS.map((b) => (
-                    <button key={b.slug} style={{ '--c': b.color }} className={`chip chip--brand ${brand === b.slug ? 'is-active' : ''}`} onClick={() => setQ({ brand: b.slug })}>{b.name}</button>
-                  ))}
+            {list.length ? (
+              <div className="grid grid--tyres">
+                {list.map((r) => <TyreCard key={r.id} item={r} />)}
+              </div>
+            ) : (
+              <div className="empty">
+                <h3>{models.length ? 'Choose your vehicle above to see its tyres' : "Can't find your size?"}</h3>
+                <p>Not every size is listed here. Send us your size on WhatsApp and we will check it for you.</p>
+                <div className="actions">
+                  <a className="btn btn--primary" href={waLink(`Assalam o Alaikum SK Ellahi, do you have this tyre? ${q}`)} target="_blank" rel="noreferrer"><WhatsAppIcon size={18} /> Ask on WhatsApp</a>
+                  <button className="btn btn--line" onClick={() => navigate('/tyres')}>Clear filters</button>
                 </div>
               </div>
-              <label className="search">
-                <Icon name="search" size={18} />
-                <input value={size} onChange={(e) => setQ({ size: e.target.value })} placeholder="Search size, e.g. 185/65 R15" />
-              </label>
-            </div>
+            )}
           </div>
-
-          <p className="results-count">{list.length} {list.length === 1 ? 'range' : 'ranges'} found</p>
-
-          {list.length ? (
-            <div className="range-grid">
-              {list.map((r, i) => <RangeCard key={`${r.id}-${vehicle}-${brand}`} item={r} delay={(i % 3) * 0.06} />)}
-            </div>
-          ) : (
-            <div className="empty" data-reveal>
-              <span className="empty__icon"><Icon name="search" size={34} /></span>
-              <h3>Can't see your size?</h3>
-              <p>We carry many more sizes than listed here. Send your size on WhatsApp and we'll check stock for you.</p>
-              <div className="empty__actions">
-                <a className="btn btn--primary" href={waLink(`Hi SK Ellahi, do you have size ${size}?`)} target="_blank" rel="noreferrer"><WhatsAppIcon size={18} /> <span>Check on WhatsApp</span></a>
-                <button className="btn btn--ghost" onClick={() => navigate('/tyres')}><span>Clear filters</span></button>
-              </div>
-            </div>
-          )}
         </div>
       </section>
       <CtaBand />

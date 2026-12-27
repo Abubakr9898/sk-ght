@@ -55,10 +55,10 @@ export default function Contact() {
               <span className="contact-card__icon"><Icon name="phone" size={22} /></span>
               <div><strong>Call us</strong><span>{SITE.phone}</span><span>Talk to {SITE.owners.join(' or ')}</span></div>
             </a>
-            <a className="contact-card" href={`mailto:${SITE.email}`}>
+            {SITE.email && <a className="contact-card" href={`mailto:${SITE.email}`}>
               <span className="contact-card__icon"><Icon name="mail" size={22} /></span>
               <div><strong>Email</strong><span>{SITE.email}</span></div>
-            </a>
+            </a>}
             {SITE.address
               ? <a className="contact-card" href={SITE.mapLink} target="_blank" rel="noreferrer"><span className="contact-card__icon"><Icon name="pin" size={22} /></span><div><strong>Visit the shop</strong><span>{SITE.address}</span></div></a>
               : <a className="contact-card" href={TEL}><span className="contact-card__icon"><Icon name="pin" size={22} /></span><div><strong>Visit the shop</strong><span>Call us and we will send you the location</span></div></a>}

@@ -128,7 +128,7 @@ export function Footer() {
           <Logo />
           <p>Tyres for cars, SUVs, bikes, rickshaws, pickups, trucks and tractors. Authorised dealer of Servis, GTR and Panther.</p>
           <div className="socials">
-            {['facebook', 'instagram', 'tiktok'].map((s) => <a key={s} href={SITE.social[s]} className="icon-btn" aria-label={s}><Icon name={s} size={18} /></a>)}
+            {['facebook', 'instagram', 'tiktok'].filter((s) => SITE.social[s]).map((s) => <a key={s} href={SITE.social[s]} className="icon-btn" aria-label={s}><Icon name={s} size={18} /></a>)}
           </div>
         </div>
         <div>
@@ -144,7 +144,7 @@ export function Footer() {
           <ul>
             {SITE.address && <li>{SITE.address}</li>}
             <li><a href={TEL}>{SITE.phone}</a></li>
-            <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+            {SITE.email && <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>}
             {SITE.hours.map((h) => <li key={h.day}>{h.day}: {h.time}</li>)}
           </ul>
         </div>

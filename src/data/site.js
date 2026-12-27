@@ -12,7 +12,7 @@ export const SITE = {
   phone: '+92 333 8087008',
   whatsapp: '923338087008', // WhatsApp chat number, digits only
   owners: ['Ubaid Sethi', 'Fazal Sethi'], // two brothers
-  email: 'info@sk-gth.com', // TODO: real email
+  email: '', // TODO: real email. Hidden on the site while empty.
   address: '', // TODO: full street address from client. While empty, the site asks customers to call for the location.
   mapLink: 'https://maps.google.com', // TODO: Google Maps link to the shop
   hours: [
@@ -20,9 +20,9 @@ export const SITE = {
     { day: 'Sunday', time: 'Closed' },
   ], // TODO: confirm opening times (days confirmed: Mon–Sat, Sunday closed)
   social: {
-    facebook: '#', // TODO
-    instagram: '#', // TODO
-    tiktok: '#', // TODO
+    facebook: '', // TODO: real links. Each icon is hidden while its link is empty.
+    instagram: '',
+    tiktok: '',
   },
 }
 

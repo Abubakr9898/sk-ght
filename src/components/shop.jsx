@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, navigate } from '../router.jsx'
-import { BRANDS, brandBySlug, vehicleBySlug, waLink } from '../data/site.js'
-import { KINDS, fullName, kindBySlug, makeBySlug, makeTitle, makesOf, shortName } from '../data/vehicles.js'
+import { BRANDS, VEHICLES, brandBySlug, vehicleBySlug, waLink } from '../data/site.js'
+import { KINDS, fullName, kindBySlug, makeBySlug, makeTitle, makesOf, mixBrands, shortName } from '../data/vehicles.js'
 import { MAKE_LOGO, PRODUCT, VEHICLE } from '../data/images.js'
 import Icon, { WhatsAppIcon } from './Icon.jsx'
 import Select from './Select.jsx'
@@ -34,6 +34,25 @@ export function TyreCard({ item, size }) {
       </div>
     </article>
   )
+}
+
+// Tyres under headings. by: 'brand' or 'vehicle'. limit: cards per heading before "See all".
+export function TyreGroups({ list, by, limit = Infinity, query = {} }) {
+  const groups = (by === 'brand' ? BRANDS.map((b) => ({ slug: b.slug, name: b.name })) : VEHICLES.map((v) => ({ slug: v.slug, name: v.plural })))
+    .map((g) => ({ ...g, tyres: list.filter((r) => r[by] === g.slug) })).filter((g) => g.tyres.length)
+  return groups.map((g) => {
+    const tyres = by === 'vehicle' ? mixBrands(g.tyres) : g.tyres
+    const cut = tyres.length > limit
+    return (
+      <section key={g.slug} className="tyre-group">
+        <div className="tyre-group__head">
+          <h2>{by === 'brand' ? `${g.name} tyres` : g.name} <span>({tyres.length})</span></h2>
+          {cut && <Link to={`/tyres?${new URLSearchParams({ ...query, [by]: g.slug })}`} className="more">See all {tyres.length} <Icon name="arrow" size={16} /></Link>}
+        </div>
+        <div className="grid grid--tyres">{(cut ? tyres.slice(0, limit) : tyres).map((r) => <TyreCard key={r.id} item={r} />)}</div>
+      </section>
+    )
+  })
 }
 
 export function VehiclePhoto({ model, className = '' }) {

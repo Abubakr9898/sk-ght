@@ -1,3 +1,4 @@
+import { CATALOG } from './catalog.js'
 // ---------------------------------------------------------------------------
 // SK Ellahi Tyre Shop — all site content lives here.
 // Replace every value marked TODO with the client's real details.
@@ -50,7 +51,7 @@ export const BRANDS = [
     tagline: 'Car, SUV, truck & tractor tyres',
     description:
       "GTR is the new name of General Tyre, a company that has been making tyres in Karachi since 1964. Get BG Thunder Max and Euro Kruze for cars, BG Velotrak and Raptor for SUVs, Euro Load and BG Cargo for pickups and vans, Super Tiger for trucks and buses, and Power Lug and Double Bull for tractors.",
-    categories: ['car', 'suv', 'lcv', 'truck', 'tractor', 'motorcycle'],
+    categories: ['car', 'suv', 'motorcycle', 'rickshaw', 'lcv', 'truck', 'tractor'],
     highlights: [
       'Car radials 145/70 R12 to 215/50 R17',
       'SUV sizes up to 265/60 R18 (Fortuner, Revo)',
@@ -69,7 +70,7 @@ export const BRANDS = [
     highlights: [
       'Rear tractor tyres 12.4/11-28 to 18.4/15-30 and 15.5-38',
       'Haryali & Tractor Front 6.00-16, 7.50-16',
-      'Trekker motorcycle and Mazboot rickshaw tyres',
+      'Bike, scooter and rickshaw tyres',
       'Sultan truck and Loha loader tyres',
     ],
   },
@@ -178,21 +179,7 @@ export const RANGE = [
   { id: 'servis-cheetah', vehicle: 'motorcycle', brand: 'servis', title: 'Cheetah · Winner · Longlife', sizes: ['2.25-17', '2.50-17', '2.75-17', '3.00-17', '2.50-18', '2.75-18', '90/90-18'], type: 'Tube & tubeless', use: '70cc to 150cc bikes' },
   { id: 'servis-rickshaw', vehicle: 'rickshaw', brand: 'servis', title: 'Champion · Longlife', sizes: ['4.00-8', '135-10', '135-10 HP'], type: 'Bias, tube type', use: 'Rickshaw & CNG' },
   { id: 'servis-champion-dg', vehicle: 'lcv', brand: 'servis', title: 'Champion CG / DG · Bazuka', sizes: ['4.50-12', '5.00-12', '6.50-14', '7.50-16'], type: 'Bias, tube type', use: 'Suzuki pickup & loader' },
-  { id: 'panther-kisaan-dost', vehicle: 'tractor', brand: 'panther', title: 'Supreme · Kisaan Dost · Fateh (Rear)', sizes: ['12.4/11-28', '13.6-28', '14.9/13-28', '16.9/14-30', '18.4/15-30'], type: 'Bias, tube type', use: 'Deep grip, heavy loads' },
-  { id: 'panther-rhino', vehicle: 'tractor', brand: 'panther', title: 'Rhino (Rear)', sizes: ['15.5-38'], type: 'Bias, tube type', use: 'Large tractors' },
-  { id: 'panther-haryali', vehicle: 'tractor', brand: 'panther', title: 'Haryali · Tractor Front', sizes: ['6.00-16', '7.50-16', '12.4-24 (4x4)'], type: 'Bias, tube type', use: 'Easy steering in the field' },
-  { id: 'panther-trekker', vehicle: 'motorcycle', brand: 'panther', title: 'Trekker · Power Plus · Zoro', sizes: ['2.50-17', '2.75-17', '3.00-17', '2.50-18', '2.75-18', '90/90-18', '90/90-12 TL'], type: 'Tube & tubeless', use: 'Bikes & scooters' },
-  { id: 'panther-mazboot', vehicle: 'rickshaw', brand: 'panther', title: 'Mazboot · Josh · Dabang', sizes: ['4.00-8', '135-10'], type: 'Bias, tube type', use: 'Rickshaw & loader' },
-  { id: 'panther-captain', vehicle: 'lcv', brand: 'panther', title: 'Loha · Captain · Hulk', sizes: ['4.50-12', '5.00-12', '6.50-14', '6.00-16'], type: 'Bias, tube type', use: 'Loaders & jeeps' },
-  { id: 'panther-sultan', vehicle: 'truck', brand: 'panther', title: 'Sultan (Truck)', sizes: ['7.50-16', '9.00-20', '10.00-20', '11.00-20'], type: 'Bias, tube type', use: 'Trucks & buses' },
-  { id: 'gtr-thunder-max', vehicle: 'car', brand: 'gtr', title: 'BG Thunder Max · Euro Star', sizes: ['175/65 R15', '195/65 R15', '205/55 R16', '215/50 R17'], type: 'Tubeless radial', use: 'Sedans: Civic, Corolla' },
-  { id: 'gtr-euro-kruze', vehicle: 'car', brand: 'gtr', title: 'Euro Kruze · Euro Kompact · BG Traker', sizes: ['145/80 R12', '155/70 R12', '165/70 R12', '165/65 R13', '185/65 R14'], type: 'Tubeless radial', use: 'Hatchbacks & small cars' },
-  { id: 'gtr-velotrak', vehicle: 'suv', brand: 'gtr', title: 'BG Velotrak Plus · Raptor · Max Sport', sizes: ['215/60 R17', '225/55 R18', '265/60 R18'], type: 'Tubeless radial', use: 'SUVs: Fortuner, Sportage' },
-  { id: 'gtr-euro-load', vehicle: 'lcv', brand: 'gtr', title: 'Euro Load · BG Cargo · Vano Plus', sizes: ['145 R12 C', '185 R14 C', '195 R15 C', '205/70 R15 C'], type: 'Light-truck radial', use: 'Pickups, vans & Hiace' },
-  { id: 'gtr-super-tiger', vehicle: 'truck', brand: 'gtr', title: 'Super Tiger · HCT (Truck & Bus)', sizes: ['9.00-20', '10.00-20', '11.00-20', '12.00-20'], type: 'Bias, tube type', use: 'Trucks & buses' },
-  { id: 'gtr-double-bull', vehicle: 'tractor', brand: 'gtr', title: 'Power Lug · Double Bull Power (Rear)', sizes: ['12.4/11-28', '13.6-28', '14.9-28', '18.4-30', '15.5-38'], type: 'Bias, tube type', use: 'Massey & New Holland' },
-  { id: 'gtr-agri-gold', vehicle: 'tractor', brand: 'gtr', title: 'Agri Trac · Agri Gold (Front)', sizes: ['6.00-16', '7.50-16', '7.50-20', '9.00-20'], type: 'Bias, tube type', use: 'Easy steering in the field' },
-  { id: 'gtr-black-cobra', vehicle: 'motorcycle', brand: 'gtr', title: 'Black Cobra · Hyper Sonic', sizes: ['2.25-17', '2.50-17', '3.00-17', '2.50-18', '2.75-18'], type: 'Bias, tube type', use: 'Daily use bikes' },
+  ...CATALOG,
 ].sort((a, b) => VEHICLES.findIndex((v) => v.slug === a.vehicle) - VEHICLES.findIndex((v) => v.slug === b.vehicle))
 
 // The shop sells tyres only (no fitting on site).

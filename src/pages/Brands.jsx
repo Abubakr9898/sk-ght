@@ -2,7 +2,7 @@ import { BRANDS, RANGE, brandBySlug, waLink } from '../data/site.js'
 import { BRAND_IMG } from '../data/images.js'
 import Icon, { WhatsAppIcon } from '../components/Icon.jsx'
 import { BrandMark, CtaBand, PageHead, SectionHead } from '../components/ui.jsx'
-import { BrandTile, CallButton, TyreCard } from '../components/shop.jsx'
+import { BrandTile, CallButton, TyreGroups } from '../components/shop.jsx'
 
 export default function Brands() {
   return (
@@ -38,7 +38,7 @@ export function BrandDetail({ slug }) {
             </div>
           </div>
           <SectionHead title={`All ${b.name} tyres`} />
-          <div className="grid grid--tyres">{RANGE.filter((r) => r.brand === slug).map((r) => <TyreCard key={r.id} item={r} />)}</div>
+          <TyreGroups list={RANGE.filter((r) => r.brand === slug)} by="vehicle" limit={12} query={{ brand: slug }} />
         </div>
       </section>
       <section className="section section--soft">

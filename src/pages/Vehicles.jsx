@@ -1,6 +1,6 @@
 import { Link } from '../router.jsx'
 import { waLink } from '../data/site.js'
-import { KINDS, fullName, kindBySlug, makeBySlug, makeTitle, makesOf, modelTitle, shortName, tyresForSize } from '../data/vehicles.js'
+import { KINDS, fullName, kindBySlug, makeBySlug, makeTitle, makesOf, mixBrands, modelTitle, shortName, tyresForSize } from '../data/vehicles.js'
 import Icon, { WhatsAppIcon } from '../components/Icon.jsx'
 import { CtaBand, PageHead, SectionHead } from '../components/ui.jsx'
 import { CallButton, MakeMark, MakeTile, ModelCard, TyreCard, VehiclePhoto } from '../components/shop.jsx'
@@ -77,7 +77,7 @@ export function ModelPage({ slug, modelSlug }) {
             </div>
           </div>
           {model.sizes.map((s) => {
-            const tyres = tyresForSize(s.size, model.vehicle)
+            const tyres = mixBrands(tyresForSize(s.size, model.vehicle, s.pos))
             return (
               <div key={s.size + s.pos} className="size-block">
                 <h2>{s.pos ? `${s.pos} tyres in ${s.size}` : `Tyres in ${s.size}`}</h2>

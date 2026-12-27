@@ -2,7 +2,7 @@
 // Car sizes checked on pakwheels.com (Ravi, X70, MG3 and Omoda 7 on other tyre sites, because PakWheels looked wrong), Honda bikes on atlashonda.com.pk, other bikes on pakwheels.com and gari.pk, tractors in the Millat and Al-Ghazi product guides (Dec 2026).
 // Sizes can differ by year and variant, so every page asks customers to check their old tyre.
 // TODO: shop to confirm these sizes before going live.
-import { RANGE } from './site.js'
+import { BRANDS, RANGE } from './site.js'
 
 // noun: used in titles, e.g. "Honda car tyres", "Honda bike tyres".
 export const KINDS = [
@@ -126,14 +126,21 @@ export const sizeKey = (s) => {
 }
 export const rimOf = (s) => Number(sizeKey(s).split('-').pop())
 
-export const tyresForSize = (size, vehicle) =>
-  RANGE.filter((r) => r.sizes.some((s) => sizeKey(s) === sizeKey(size)) && (!vehicle || r.vehicle === vehicle || (vehicle !== 'tractor' && vehicle !== 'motorcycle' && ['car', 'suv', 'lcv'].includes(r.vehicle))))
+// pos: 'Front' or 'Rear', so a rear-only tyre is not shown for the front wheel.
+export const tyresForSize = (size, vehicle, pos) =>
+  RANGE.filter((r) => (!pos || !r.pos || r.pos === pos) && r.sizes.some((s) => sizeKey(s) === sizeKey(size)) && (!vehicle || r.vehicle === vehicle || (vehicle !== 'tractor' && vehicle !== 'motorcycle' && ['car', 'suv', 'lcv'].includes(r.vehicle))))
 
 // Vehicles in our list that use one of this tyre's sizes.
 export const vehiclesForTyre = (item) =>
   MAKES.flatMap((make) => make.models
-    .filter((model) => model.sizes.some((s) => tyresForSize(s.size, model.vehicle).includes(item) && item.sizes.some((x) => sizeKey(x) === sizeKey(s.size))))
+    .filter((model) => model.sizes.some((s) => tyresForSize(s.size, model.vehicle, s.pos).includes(item) && item.sizes.some((x) => sizeKey(x) === sizeKey(s.size))))
     .map((model) => ({ make, model })))
+
+// One tyre from each brand in turn, so one brand does not fill the row.
+export const mixBrands = (list) => {
+  const rows = BRANDS.map((b) => list.filter((r) => r.brand === b.slug))
+  return Array.from({ length: Math.max(0, ...rows.map((r) => r.length)) }, (_, n) => rows.map((r) => r[n])).flat().filter(Boolean)
+}
 
 const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '')
 // Search box: matches size, tyre name, brand or vehicle type.

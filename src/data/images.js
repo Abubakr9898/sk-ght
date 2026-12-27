@@ -38,6 +38,9 @@ export const HERO = { corolla, corollaMobile, civic, civicMobile, hilux, hiluxMo
 // Brands without a logo file show their name as text instead.
 export const LOGO = { servis: servisLogo, gtr: gtrLogo, panther: pantherLogo, yokohama: yokohamaLogo, michelin: michelinLogo, bridgestone: bridgestoneLogo, dunlop: dunlopLogo, continental: continentalLogo }
 
+// Tiny blurred copies of the slider photos (built into the page), shown while the real photo loads.
+export const HERO_BLUR = Object.fromEntries(Object.entries(import.meta.glob('../assets/hero/blur/*.webp', { eager: true, import: 'default', query: '?inline' })).map(([path, url]) => [path.split('/').pop().replace('.webp', ''), url]))
+
 const byName = (files) => Object.fromEntries(Object.entries(files).map(([path, url]) => [path.split('/').pop().replace(/\.\w+$/, ''), url]))
 
 // Tyre photo for each RANGE id (file name = id), from the makers' own websites.

@@ -5,7 +5,7 @@ import { rimOf, searchModels, searchTyres } from '../data/vehicles.js'
 import Icon, { WhatsAppIcon } from '../components/Icon.jsx'
 import { CtaBand, PageHead } from '../components/ui.jsx'
 import Select from '../components/Select.jsx'
-import { ModelCard, TyreCard } from '../components/shop.jsx'
+import { ModelCard, TyreGroups } from '../components/shop.jsx'
 
 const RIMS = [...new Set(RANGE.flatMap((r) => r.sizes.map(rimOf)))].sort((a, b) => a - b)
 
@@ -81,9 +81,7 @@ export default function Tyres({ query }) {
               {active.map((a) => <button key={a.k} type="button" className="tag-x" onClick={() => setQ({ [a.k]: '' })} aria-label={`Remove filter ${a.label}`}>{a.label} <Icon name="close" size={14} /></button>)}
             </div>
             {list.length ? (
-              <div className="grid grid--tyres">
-                {list.map((r) => <TyreCard key={r.id} item={r} />)}
-              </div>
+              <TyreGroups list={list} by={vehicle ? 'brand' : 'vehicle'} limit={vehicle || rim || q ? undefined : 8} query={brand ? { brand } : {}} />
             ) : (
               <div className="empty">
                 <h3>{models.length ? 'Choose your vehicle above to see its tyres' : "Can't find your size?"}</h3>

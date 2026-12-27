@@ -1,5 +1,6 @@
 /* SK Ellahi Tyre Shop: white theme, black text, yellow buttons. */
 :root {
+  color-scheme: only light;
   --ink: #16181d;
   --text: #4b515c;
   --line: #e4e6ea;
@@ -458,8 +459,6 @@ body, .section--soft { background: var(--page); }
 .hero__slide--mg img { object-position: 80% 50%; }
 @media (max-width: 760px) {
   .hero__slide--side picture { width: 100%; }
-  .hero__slide--haval img { object-position: 100% 50%; }
-  .hero__slide--mg img { object-position: 45% 50%; }
   .hero__slide--side picture::after { background: linear-gradient(0deg, #0d0f13 0%, rgb(13 15 19 / 0) 30%); }
   .make-tile--ask { grid-column: 1 / -1; }
 }
@@ -522,3 +521,15 @@ body, .section--soft { background: var(--page); }
 .drop__panel--bikes .drop__group { break-inside: avoid; margin: 0; padding: 4px 0; border: 0; }
 .drop__panel--bikes .drop__group > div { padding-bottom: 0; }
 .drop__panel--bikes .drop__group > div a { min-height: 32px; }
+
+/* Slider on phones: the phone photos are already cut to this shape with the whole car inside, so no zoom.
+   A tiny blurred copy shows while the real photo loads on slow internet. */
+.hero__slide picture { background: center / cover no-repeat; }
+@media (max-width: 760px) { .hero__slide img, .hero__slide.is-active img { transform: none; object-position: 50% 50%; } }
+@media (max-width: 380px) { .hero__text .btn { padding-inline: 6px; gap: 6px; font-size: 14px; } }
+
+/* Tyre lists under headings */
+.tyre-group + .tyre-group { margin-top: 40px; }
+.tyre-group__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin-bottom: 16px; }
+.tyre-group__head h2 { font-size: 1.35rem; }
+.tyre-group__head h2 span { font-weight: 500; opacity: .6; }

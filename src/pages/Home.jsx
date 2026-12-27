@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link } from '../router.jsx'
 import { BRANDS, POSTS, RANGE, VEHICLES, WHY, brandBySlug } from '../data/site.js'
-import { BRAND_IMG, HERO, PRODUCT, TYPE_IMG } from '../data/images.js'
-import { fullName, makesOf, modelById, tyresForSize } from '../data/vehicles.js'
+import { BRAND_IMG, HERO, HERO_BLUR, PRODUCT, TYPE_IMG } from '../data/images.js'
+import { fullName, makesOf, mixBrands, modelById, tyresForSize } from '../data/vehicles.js'
 import Icon from '../components/Icon.jsx'
 import { BrandMark, CtaBand, SectionHead, TEL } from '../components/ui.jsx'
 import { BrandTile, CallButton, MakeTile, ModelCard, TyreCard, TyreFinder, VehiclePhoto } from '../components/shop.jsx'
@@ -14,33 +14,34 @@ const WHY_ICONS = ['shield', 'wholesale', 'car', 'check']
 
 // Each slide's words must match its photo.
 const SLIDES = [
-  { id: 'haval', side: true, img: HERO.haval, small: HERO.havalMobile, title: 'Tyres for Haval H6 and Jolion', text: 'Choose your Haval to see its tyre size and call us for the price.', to: '/vehicles/haval', cta: 'See Haval tyres' },
-  { id: 'civic', img: HERO.civic, small: HERO.civicMobile, title: 'Tyres for every car', text: 'Mehran, Alto, City, Civic, Corolla and more. Choose your car to see its tyre size.', to: '/vehicles?kind=car', cta: 'Shop by car' },
-  { id: 'corolla', img: HERO.corolla, small: HERO.corollaMobile, title: 'Right size for your Corolla', text: 'See the tyre size and the tyres that fit your Toyota Corolla.', to: '/vehicles/toyota/corolla', cta: 'See Corolla tyres' },
-  { id: 'fortuner', side: true, img: HERO.fortuner, small: HERO.fortunerMobile, title: 'Tyres for Fortuner and SUVs', text: 'Fortuner, Prado, Sportage, Tucson and more. Choose a tyre made for big cars.', to: '/tyres?vehicle=suv', cta: 'See SUV tyres' },
-  { id: 'hilux', side: true, img: HERO.hilux, small: HERO.hiluxMobile, title: 'Tyres for Hilux and pickups', text: 'Strong tyres for the city and rough roads. See the size for your Hilux.', to: '/vehicles/toyota/hilux-revo', cta: 'See Hilux tyres' },
-  { id: 'mg', side: true, img: HERO.mg, small: HERO.mgMobile, title: 'Tyres for MG HS, ZS and more', text: 'Choose your MG to see its tyre size and call us for the price.', to: '/vehicles/mg', cta: 'See MG tyres' },
+  { id: 'haval', side: true, img: HERO.haval, small: HERO.havalMobile, blur: 'haval-h6', title: 'Tyres for Haval H6 and Jolion', text: 'Choose your Haval to see its tyre size and call us for the price.', to: '/vehicles/haval', cta: 'See Haval tyres' },
+  { id: 'civic', img: HERO.civic, small: HERO.civicMobile, blur: 'civic', title: 'Tyres for every car', text: 'Mehran, Alto, City, Civic, Corolla and more. Choose your car to see its tyre size.', to: '/vehicles?kind=car', cta: 'Shop by car' },
+  { id: 'corolla', img: HERO.corolla, small: HERO.corollaMobile, blur: 'corolla', title: 'Right size for your Corolla', text: 'See the tyre size and the tyres that fit your Toyota Corolla.', to: '/vehicles/toyota/corolla', cta: 'See Corolla tyres' },
+  { id: 'fortuner', side: true, img: HERO.fortuner, small: HERO.fortunerMobile, blur: 'fortuner', title: 'Tyres for Fortuner and SUVs', text: 'Fortuner, Prado, Sportage, Tucson and more. Choose a tyre made for big cars.', to: '/tyres?vehicle=suv', cta: 'See SUV tyres' },
+  { id: 'hilux', side: true, img: HERO.hilux, small: HERO.hiluxMobile, blur: 'hilux-rocco', title: 'Tyres for Hilux and pickups', text: 'Strong tyres for the city and rough roads. See the size for your Hilux.', to: '/vehicles/toyota/hilux-revo', cta: 'See Hilux tyres' },
+  { id: 'mg', side: true, img: HERO.mg, small: HERO.mgMobile, blur: 'mg-hs', title: 'Tyres for MG HS, ZS and more', text: 'Choose your MG to see its tyre size and call us for the price.', to: '/vehicles/mg', cta: 'See MG tyres' },
 ]
 
 function Hero() {
   const slider = useSlider(SLIDES.length, 4500)
-  const { at } = slider
-  // Load only the first photo with the page, then always the next one before it is needed.
-  const [ready, setReady] = useState(1)
-  useEffect(() => {
-    const t = setTimeout(() => setReady((n) => Math.max(n, at + 2)), 1200)
-    return () => clearTimeout(t)
-  }, [at])
+  const { at, setWaiting } = slider
+  // Load the first photo with the page, then the next one as soon as the current one is in.
+  // The slider moves on only when the next photo is ready, so nobody sees an empty slide.
+  const [done, setDone] = useState([])
+  const finish = (i) => setDone((d) => (d.includes(i) ? d : [...d, i]))
+  const wanted = (i) => i === at || done.includes(i) || (done.includes(at) && i === (at + 1) % SLIDES.length)
+  const nextReady = done.includes((at + 1) % SLIDES.length)
+  useEffect(() => setWaiting(!nextReady), [nextReady, setWaiting])
   return (
     <>
       <section className="hero" aria-roledescription="carousel" aria-label="Tyres for every vehicle" {...slider.bind}>
         <div className="hero__slides">
           {SLIDES.map((s, i) => (
             <div key={s.id} className={`hero__slide hero__slide--${s.id} ${s.side ? 'hero__slide--side' : ''} ${i === slider.at ? 'is-active' : ''}`} aria-hidden={i !== slider.at}>
-              <picture>
-                {(i < ready || i === at) && <>
+              <picture style={{ backgroundImage: `url(${HERO_BLUR[s.blur]})` }}>
+                {wanted(i) && <>
                   {s.small && <source media="(max-width: 760px)" srcSet={s.small} />}
-                  <img src={s.img} alt="" fetchPriority={i ? 'low' : 'high'} />
+                  <img src={s.img} alt="" fetchPriority="high" ref={(el) => { if (el?.complete && el.naturalWidth) finish(i) }} onLoad={() => finish(i)} onError={() => finish(i)} />
                 </>}
               </picture>
               <div className="container hero__text">
@@ -108,9 +109,7 @@ function FeaturedTyres() {
 
 function PopularTyres() {
   const [tab, setTab] = useState('car')
-  // Mix the brands so one brand does not fill the row.
-  const list = RANGE.filter((r) => r.vehicle === tab)
-  const mixed = [0, 1, 2, 3].flatMap((n) => BRANDS.map((b) => list.filter((r) => r.brand === b.slug)[n])).filter(Boolean).slice(0, 8)
+  const mixed = mixBrands(RANGE.filter((r) => r.vehicle === tab)).slice(0, 8)
   return (
     <section className="section">
       <div className="container">

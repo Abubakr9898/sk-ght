@@ -81,7 +81,7 @@ export default function Tyres({ query }) {
               {active.map((a) => <button key={a.k} type="button" className="tag-x" onClick={() => setQ({ [a.k]: '' })} aria-label={`Remove filter ${a.label}`}>{a.label} <Icon name="close" size={14} /></button>)}
             </div>
             {list.length ? (
-              <TyreGroups list={list} by={vehicle ? 'brand' : 'vehicle'} limit={vehicle || rim || q ? undefined : 8} query={brand ? { brand } : {}} />
+              <TyreGroups list={list} by={vehicle ? 'brand' : 'vehicle'} limit={rim || q || (vehicle && brand) ? undefined : vehicle ? 12 : 8} query={{ ...(vehicle && { vehicle }), ...(brand && { brand }) }} />
             ) : (
               <div className="empty">
                 <h3>{models.length ? 'Choose your vehicle above to see its tyres' : "Can't find your size?"}</h3>

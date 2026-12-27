@@ -39,7 +39,12 @@ export function useSlider(count, ms) {
       if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) go(at + (dx < 0 ? 1 : -1))
     },
   }
-  return { at, from, dir, go, playing, setPlaying, setWaiting, bind }
+  // Phones and tablets: a tap on the slide (not on a button or link) shows the next one.
+  const tapNext = (e) => {
+    if (e.target.closest('a, button')) return
+    if (window.matchMedia('(max-width: 1199px), (hover: none) and (pointer: coarse)').matches) go(at + 1)
+  }
+  return { at, from, dir, go, playing, setPlaying, setWaiting, bind, tapNext }
 }
 
 export function SliderNav({ slider, labels }) {

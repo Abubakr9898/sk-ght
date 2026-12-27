@@ -12,14 +12,14 @@ import { PostCard } from './Blog.jsx'
 const POPULAR_CARS = ['toyota-corolla', 'suzuki-alto', 'honda-civic', 'suzuki-mehran', 'honda-city', 'suzuki-cultus', 'kia-sportage', 'toyota-fortuner'].map(modelById)
 const WHY_ICONS = ['shield', 'wholesale', 'car', 'check']
 
-// Each slide's words must match its photo.
+// Each slide's words must match its photo. Keep the texts about the same length, so all slides look alike.
 const SLIDES = [
-  { id: 'haval', side: true, img: HERO.haval, small: HERO.havalMobile, blur: 'haval-h6', title: 'Tyres for Haval H6 and Jolion', text: 'Choose your Haval to see its tyre size and call us for the price.', to: '/vehicles/haval', cta: 'See Haval tyres' },
-  { id: 'civic', img: HERO.civic, small: HERO.civicMobile, blur: 'civic', title: 'Tyres for every car', text: 'Mehran, Alto, City, Civic, Corolla and more. Choose your car to see its tyre size.', to: '/vehicles?kind=car', cta: 'Shop by car' },
-  { id: 'corolla', img: HERO.corolla, small: HERO.corollaMobile, blur: 'corolla', title: 'Right size for your Corolla', text: 'See the tyre size and the tyres that fit your Toyota Corolla.', to: '/vehicles/toyota/corolla', cta: 'See Corolla tyres' },
-  { id: 'fortuner', side: true, img: HERO.fortuner, small: HERO.fortunerMobile, blur: 'fortuner', title: 'Tyres for Fortuner and SUVs', text: 'Fortuner, Prado, Sportage, Tucson and more. Choose a tyre made for big cars.', to: '/tyres?vehicle=suv', cta: 'See SUV tyres' },
-  { id: 'hilux', side: true, img: HERO.hilux, small: HERO.hiluxMobile, blur: 'hilux-rocco', title: 'Tyres for Hilux and pickups', text: 'Strong tyres for the city and rough roads. See the size for your Hilux.', to: '/vehicles/toyota/hilux-revo', cta: 'See Hilux tyres' },
-  { id: 'mg', side: true, img: HERO.mg, small: HERO.mgMobile, blur: 'mg-hs', title: 'Tyres for MG HS, ZS and more', text: 'Choose your MG to see its tyre size and call us for the price.', to: '/vehicles/mg', cta: 'See MG tyres' },
+  { id: 'haval', side: true, img: HERO.haval, small: HERO.havalMobile, blur: 'haval-h6', name: 'Haval', text: 'See the tyre size for your H6 or Jolion, then call us for the price.', to: '/vehicles/haval', cta: 'See Haval tyres' },
+  { id: 'civic', img: HERO.civic, small: HERO.civicMobile, blur: 'civic', name: 'Honda Civic', text: 'See the tyre size for your Civic, then call us for the price.', to: '/vehicles/honda/civic', cta: 'See Civic tyres' },
+  { id: 'corolla', img: HERO.corolla, small: HERO.corollaMobile, blur: 'corolla', name: 'Toyota Corolla', text: 'See the tyre size for your Corolla, then call us for the price.', to: '/vehicles/toyota/corolla', cta: 'See Corolla tyres' },
+  { id: 'fortuner', side: true, img: HERO.fortuner, small: HERO.fortunerMobile, blur: 'fortuner', name: 'Toyota Fortuner', text: 'See the tyre size for your Fortuner, then call us for the price.', to: '/vehicles/toyota/fortuner', cta: 'See Fortuner tyres' },
+  { id: 'hilux', side: true, img: HERO.hilux, small: HERO.hiluxMobile, blur: 'hilux-rocco', name: 'Toyota Hilux', text: 'See the tyre size for your Hilux, then call us for the price.', to: '/vehicles/toyota/hilux-revo', cta: 'See Hilux tyres' },
+  { id: 'mg', side: true, img: HERO.mg, small: HERO.mgMobile, blur: 'mg-hs', name: 'MG', text: 'See the tyre size for your MG, then call us for the price.', to: '/vehicles/mg', cta: 'See MG tyres' },
 ]
 
 function Hero() {
@@ -34,7 +34,7 @@ function Hero() {
   useEffect(() => setWaiting(!nextReady), [nextReady, setWaiting])
   return (
     <>
-      <section className="hero" aria-roledescription="carousel" aria-label="Tyres for every vehicle" {...slider.bind}>
+      <section className="hero" aria-roledescription="carousel" aria-label="Tyres for every vehicle" {...slider.bind} onClick={slider.tapNext}>
         <div className="hero__slides">
           {SLIDES.map((s, i) => (
             <div key={s.id} className={`hero__slide hero__slide--${s.id} ${s.side ? 'hero__slide--side' : ''} ${i === slider.at ? 'is-active' : ''}`} aria-hidden={i !== slider.at}>
@@ -45,7 +45,7 @@ function Hero() {
                 </>}
               </picture>
               <div className="container hero__text">
-                <h2>{s.title}</h2>
+                <h2>Tyres for <span>{s.name}</span></h2>
                 <p>{s.text}</p>
                 <div className="actions">
                   <Link to={s.to} className="btn btn--primary">{s.cta} <Icon name="arrow" size={18} /></Link>
@@ -55,7 +55,7 @@ function Hero() {
             </div>
           ))}
         </div>
-        <div className="container hero__nav"><SliderNav slider={slider} labels={SLIDES.map((s) => s.title)} /></div>
+        <div className="container hero__nav"><SliderNav slider={slider} labels={SLIDES.map((s) => `${s.name} tyres`)} /></div>
       </section>
       <section className="container finder-wrap">
         <h1>Find the right tyres for your car</h1>

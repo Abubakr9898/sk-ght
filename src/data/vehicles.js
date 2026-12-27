@@ -136,6 +136,9 @@ export const vehiclesForTyre = (item) =>
     .filter((model) => model.sizes.some((s) => tyresForSize(s.size, model.vehicle, s.pos).includes(item) && item.sizes.some((x) => sizeKey(x) === sizeKey(s.size))))
     .map((model) => ({ make, model })))
 
+// All of one brand together, in the BRANDS order.
+export const byBrand = (list) => BRANDS.flatMap((b) => list.filter((r) => r.brand === b.slug))
+
 // One tyre from each brand in turn, so one brand does not fill the row.
 export const mixBrands = (list) => {
   const rows = BRANDS.map((b) => list.filter((r) => r.brand === b.slug))

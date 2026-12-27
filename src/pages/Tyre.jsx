@@ -66,7 +66,6 @@ export default function Tyre({ id, query }) {
                 <tr><th scope="row">Warranty</th><td>{b.authorised ? 'Company warranty' : 'Ask us when you call'}</td></tr>
               </tbody>
             </table>
-            {item.title.includes('·') && <p className="small">These patterns come in different sizes. Tell us which one you want when you call.</p>}
           </div>
         </div>
       </section>

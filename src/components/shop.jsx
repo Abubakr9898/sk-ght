@@ -1,7 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, navigate } from '../router.jsx'
 import { BRANDS, VEHICLES, brandBySlug, vehicleBySlug, waLink } from '../data/site.js'
-import { KINDS, fullName, kindBySlug, makeBySlug, makeTitle, makesOf, mixBrands, shortName } from '../data/vehicles.js'
+import { KINDS, fullName, kindBySlug, makeBySlug, makeTitle, byBrand, makesOf, mixBrands, shortName } from '../data/vehicles.js'
 import { MAKE_LOGO, PRODUCT, VEHICLE } from '../data/images.js'
 import Icon, { WhatsAppIcon } from './Icon.jsx'
 import Select from './Select.jsx'
@@ -36,23 +36,36 @@ export function TyreCard({ item, size }) {
   )
 }
 
-// Tyres under headings. by: 'brand' or 'vehicle'. limit: cards per heading before "See all".
-export function TyreGroups({ list, by, limit = Infinity, query = {} }) {
-  const groups = (by === 'brand' ? BRANDS.map((b) => ({ slug: b.slug, name: b.name })) : VEHICLES.map((v) => ({ slug: v.slug, name: v.plural })))
-    .map((g) => ({ ...g, tyres: list.filter((r) => r[by] === g.slug) })).filter((g) => g.tyres.length)
-  return groups.map((g) => {
-    const tyres = by === 'vehicle' ? mixBrands(g.tyres) : g.tyres
-    const cut = tyres.length > limit
-    return (
-      <section key={g.slug} className="tyre-group">
-        <div className="tyre-group__head">
-          <h2>{by === 'brand' ? `${g.name} tyres` : g.name} <span>({tyres.length})</span></h2>
-          {cut && <Link to={`/tyres?${new URLSearchParams({ ...query, [by]: g.slug })}`} className="more">See all {tyres.length} <Icon name="arrow" size={16} /></Link>}
-        </div>
-        <div className="grid grid--tyres">{(cut ? tyres.slice(0, limit) : tyres).map((r) => <TyreCard key={r.id} item={r} />)}</div>
-      </section>
-    )
-  })
+// "Car tyres" -> "car tyres", but brand names keep their capital letter.
+const lowerFirst = (s) => (VEHICLES.some((v) => v.plural === s) ? s.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase()) : s)
+
+// Tyres under headings, Servis first, then GTR, Panther and the rest.
+// by: 'brand' or 'vehicle'. limit: cards per heading before "See all".
+// size: the size the customer needs; "See all" then opens the rest in place, else it links to the tyres page.
+export function TyreGroups({ list, by, limit = Infinity, query = {}, size }) {
+  const groups = (by === 'brand' ? BRANDS.map((b) => ({ slug: b.slug, name: `${b.name} tyres` })) : VEHICLES.map((v) => ({ slug: v.slug, name: v.plural })))
+    .map((g) => ({ ...g, tyres: byBrand(list.filter((r) => r[by] === g.slug)) })).filter((g) => g.tyres.length)
+  return groups.map((g) => <TyreGroup key={g.slug} name={g.name} tyres={g.tyres} limit={limit} size={size} to={size ? null : `/tyres?${new URLSearchParams({ ...query, [by]: g.slug })}`} />)
+}
+
+function TyreGroup({ name, tyres, limit, size, to }) {
+  const [all, setAll] = useState(false)
+  const cut = !all && tyres.length > limit
+  const shown = cut ? byBrand(mixBrands(tyres).slice(0, limit)) : tyres
+  const H = size ? 'h3' : 'h2'
+  const label = `See all ${tyres.length} ${lowerFirst(name)}`
+  return (
+    <section className="tyre-group">
+      <div className="tyre-group__head">
+        <H>{name} <span>({tyres.length})</span></H>
+        {cut && to && <Link to={to} className="more">See all {tyres.length} <Icon name="arrow" size={16} /></Link>}
+      </div>
+      <div className="grid grid--tyres">{shown.map((r) => <TyreCard key={r.id} item={r} size={size} />)}</div>
+      {cut && (to
+        ? <Link to={to} className="btn btn--line tyre-group__all">{label}</Link>
+        : <button type="button" className="btn btn--line tyre-group__all" onClick={() => setAll(true)}>{label}</button>)}
+    </section>
+  )
 }
 
 export function VehiclePhoto({ model, className = '' }) {
@@ -81,6 +94,43 @@ export function ModelCard({ make, model }) {
 export function MakeMark({ make }) {
   const logo = make.kind === 'car' && MAKE_LOGO[make.slug]
   return logo ? <img className="make-mark" src={logo} alt="" /> : <span className="make-mark make-mark--text" aria-hidden="true">{shortName(make)}</span>
+}
+
+// Row of links at the top of a company or brand page, to switch without going back.
+// items: [{ slug, name, to, img? }]. On phones the row scrolls sideways, starting at the current one.
+export function SwitchRow({ label, items, current }) {
+  const row = useRef(null)
+  useEffect(() => {
+    const on = row.current.querySelector('.is-active')
+    if (on) row.current.scrollLeft = on.offsetLeft - (row.current.clientWidth - on.offsetWidth) / 2
+  }, [current])
+  return (
+    <nav className="switch" ref={row} aria-label={label}>
+      {items.map((x) => (
+        <Link key={x.slug} to={x.to} className={`chip ${x.slug === current ? 'is-active' : ''}`} aria-current={x.slug === current ? 'page' : undefined}>
+          {x.img && <img src={x.img} alt="" />}{x.name}
+        </Link>
+      ))}
+    </nav>
+  )
+}
+
+export function MakeSwitch({ make }) {
+  return <SwitchRow label="Other companies" current={make.slug} items={makesOf(make.kind).map((m) => ({ slug: m.slug, name: shortName(m), to: `/vehicles/${m.slug}`, img: make.kind === 'car' ? MAKE_LOGO[m.slug] : undefined }))} />
+}
+
+const makeOptions = (kind) => makesOf(kind).map((m) => ({ value: m.slug, label: shortName(m), note: `${m.models.length} ${kind === 'tractor' ? 'model' : kindBySlug(kind).one}${m.models.length > 1 ? 's' : ''}`, img: kind === 'car' ? MAKE_LOGO[m.slug] : undefined }))
+const modelOptions = (make) => (make?.models || []).map((m) => ({ value: m.slug, label: m.name, note: [...new Set(m.sizes.map((x) => x.size))].join(' · '), img: VEHICLE[m.id] }))
+
+// Two dropdowns at the top of a car or bike page: change the company or the model.
+export function ModelSwitch({ make, model }) {
+  const one = kindBySlug(make.kind).one
+  return (
+    <div className="switch-model">
+      <Select label="Change company" value={make.slug} options={makeOptions(make.kind)} onChange={(v) => v !== make.slug && navigate(`/vehicles/${v}`)} />
+      <Select className="select--photos" label={`Change ${one}`} value={model.slug} options={modelOptions(make)} onChange={(v) => v !== model.slug && navigate(`/vehicles/${make.slug}/${v}`)} />
+    </div>
+  )
 }
 
 // Car company tile: logo, name and a photo of one of its own cars.
@@ -129,8 +179,8 @@ export function TyreFinder() {
         {tab === 'vehicle' && (
           <>
             <Select label="Vehicle" value={kind} options={KINDS.map((k) => ({ value: k.slug, label: k.name }))} onChange={(v) => { setKind(v); setMake(''); setModel('') }} />
-            <Select key={kind} label="Company" value={make} placeholder="Choose company" options={makesOf(kind).map((m) => ({ value: m.slug, label: shortName(m), note: `${m.models.length} ${kind === 'tractor' ? 'model' : kindBySlug(kind).one}${m.models.length > 1 ? 's' : ''}`, img: kind === 'car' ? MAKE_LOGO[m.slug] : undefined }))} onChange={(v) => { setMake(v); setModel('') }} />
-            <Select key={make} className="select--photos" label="Model" value={model} placeholder={mk ? 'Choose model' : 'Company first'} disabled={!mk} options={(mk?.models || []).map((m) => ({ value: m.slug, label: m.name, note: m.sizes.map((x) => x.size).join(' · '), img: VEHICLE[m.id] }))} onChange={setModel} />
+            <Select key={kind} label="Company" value={make} placeholder="Choose company" options={makeOptions(kind)} onChange={(v) => { setMake(v); setModel('') }} />
+            <Select key={make} className="select--photos" label="Model" value={model} placeholder={mk ? 'Choose model' : 'Company first'} disabled={!mk} options={modelOptions(mk)} onChange={setModel} />
           </>
         )}
         {tab === 'size' && (

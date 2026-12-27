@@ -1,9 +1,9 @@
 import { Link } from '../router.jsx'
 import { waLink } from '../data/site.js'
-import { KINDS, fullName, kindBySlug, makeBySlug, makeTitle, makesOf, mixBrands, modelTitle, shortName, tyresForSize } from '../data/vehicles.js'
+import { KINDS, fullName, kindBySlug, makeBySlug, makeTitle, makesOf, modelTitle, shortName, tyresForSize } from '../data/vehicles.js'
 import Icon, { WhatsAppIcon } from '../components/Icon.jsx'
 import { CtaBand, PageHead, SectionHead } from '../components/ui.jsx'
-import { CallButton, MakeMark, MakeTile, ModelCard, TyreCard, VehiclePhoto } from '../components/shop.jsx'
+import { CallButton, MakeSwitch, MakeTile, ModelCard, ModelSwitch, TyreGroups, VehiclePhoto } from '../components/shop.jsx'
 
 export default function Vehicles({ query }) {
   const one = kindBySlug(query.kind)
@@ -35,18 +35,12 @@ export function MakePage({ slug }) {
   const kind = kindBySlug(make.kind)
   return (
     <>
-      <PageHead title={makeTitle(make)} text={`Choose your ${shortName(make)} ${kind.one} to see its tyre size.`} crumbs={[kindCrumb(make), { label: shortName(make) }]} />
+      <PageHead title={makeTitle(make)} text={`Choose your ${shortName(make)} ${kind.one} to see its tyre size.`} crumbs={[kindCrumb(make), { label: shortName(make) }]}>
+        <MakeSwitch make={make} />
+      </PageHead>
       <section className="section section--first">
         <div className="container">
           <div className="grid grid--models">{make.models.map((m) => <ModelCard key={m.id} make={make} model={m} />)}</div>
-        </div>
-      </section>
-      <section className="section section--soft">
-        <div className="container">
-          <SectionHead title={`Other ${kind.one} companies`} />
-          <div className="make-links">
-            {makesOf(make.kind).filter((m) => m !== make).map((m) => <Link key={m.slug} to={`/vehicles/${m.slug}`} aria-label={makeTitle(m)}><MakeMark make={m} /></Link>)}
-          </div>
         </div>
       </section>
       <CtaBand />
@@ -61,7 +55,9 @@ export function ModelPage({ slug, modelSlug }) {
   const others = make.models.filter((m) => m !== model)
   return (
     <>
-      <PageHead title={modelTitle(make, model)} crumbs={[kindCrumb(make), { label: shortName(make), to: `/vehicles/${make.slug}` }, { label: model.name }]} />
+      <PageHead title={modelTitle(make, model)} crumbs={[kindCrumb(make), { label: shortName(make), to: `/vehicles/${make.slug}` }, { label: model.name }]}>
+        <ModelSwitch make={make} model={model} />
+      </PageHead>
       <section className="section section--first">
         <div className="container">
           <div className="model-top">
@@ -77,12 +73,12 @@ export function ModelPage({ slug, modelSlug }) {
             </div>
           </div>
           {model.sizes.map((s) => {
-            const tyres = mixBrands(tyresForSize(s.size, model.vehicle, s.pos))
+            const tyres = tyresForSize(s.size, model.vehicle, s.pos)
             return (
               <div key={s.size + s.pos} className="size-block">
                 <h2>{s.pos ? `${s.pos} tyres in ${s.size}` : `Tyres in ${s.size}`}</h2>
                 {tyres.length
-                  ? <div className="grid grid--tyres">{tyres.map((r) => <TyreCard key={r.id} item={r} size={s.size} />)}</div>
+                  ? <TyreGroups list={tyres} by="brand" limit={8} size={s.size} />
                   : <p className="note"><Icon name="phone" size={20} /> <span>This size is not in our online list. Call us and we will check which tyres we can get for you.</span></p>}
               </div>
             )

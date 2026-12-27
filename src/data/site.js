@@ -35,12 +35,12 @@ export const BRANDS = [
     name: 'Servis',
     tagline: 'Tractor, bike & rickshaw tyres',
     description:
-      "Servis makes tyres in Pakistan and exports them to more than 40 countries. We are an authorised Servis dealer. Get Champion, Rustam, King, Zameendar, Gold and Hercules Plus rear tractor tyres, Longlife front tyres and trolley tyres, along with sizes for motorcycles, rickshaws and Suzuki loaders.",
+      "Servis makes tyres in Pakistan and exports them to more than 40 countries. We are an authorised Servis dealer. Get Cheetah, Winner, Gripper and Longlife tyres for bikes, Champion for rickshaws and loaders, and Champion, Rustam, King, Zameendar and Gold for tractors.",
     categories: ['tractor', 'motorcycle', 'rickshaw', 'lcv'],
     highlights: [
       'Rear tractor tyres 12.4-28 to 18.4-30 and 15.5-38',
       'Longlife front tyres 6.00-16, 7.50-16, 7.50-20',
-      'Motorcycle, rickshaw and loader sizes',
+      'Bike tyres for 70cc to 150cc, plus scooter sizes',
       'Original tyres with company warranty',
     ],
   },
@@ -172,13 +172,6 @@ export const RANGE = [
   { id: 'dunlop-at25', vehicle: 'suv', brand: 'dunlop', title: 'Grandtrek AT25', sizes: ['265/60 R18'], type: 'Tubeless radial', use: 'Fortuner and Revo' },
   { id: 'dunlop-at5', vehicle: 'suv', brand: 'dunlop', title: 'Grandtrek AT5', sizes: ['285/60 R18'], type: 'Tubeless radial', use: 'Large 4x4s' },
   { id: 'continental-pc6', vehicle: 'suv', brand: 'continental', title: 'PremiumContact 6', sizes: ['285/50 R20'], type: 'Tubeless radial', use: 'Large SUVs' },
-  { id: 'servis-champion', vehicle: 'tractor', brand: 'servis', title: 'Champion · Rustam · King (Rear)', sizes: ['12.4-28', '13.6-28', '14.9-28'], type: 'Bias, tube type', use: 'Massey & Fiat tractors' },
-  { id: 'servis-gold', vehicle: 'tractor', brand: 'servis', title: 'Gold · Hercules Plus (Rear)', sizes: ['16.9-30', '18.4-30', '15.5-38'], type: 'Bias, tube type', use: 'Big tractors & Belarus' },
-  { id: 'servis-longlife-front', vehicle: 'tractor', brand: 'servis', title: 'Longlife (Front)', sizes: ['6.00-16', '7.50-16', '7.50-20', '9.00-20 HD'], type: 'Bias, tube type', use: 'Easy steering in the field' },
-  { id: 'servis-trolley', vehicle: 'tractor', brand: 'servis', title: 'Long Life Trolley', sizes: ['3.00-8', '3.50-8', '4.00-8'], type: 'Bias, tube type', use: 'Trolleys & wheel barrows' },
-  { id: 'servis-cheetah', vehicle: 'motorcycle', brand: 'servis', title: 'Cheetah · Winner · Longlife', sizes: ['2.25-17', '2.50-17', '2.75-17', '3.00-17', '2.50-18', '2.75-18', '90/90-18'], type: 'Tube & tubeless', use: '70cc to 150cc bikes' },
-  { id: 'servis-rickshaw', vehicle: 'rickshaw', brand: 'servis', title: 'Champion · Longlife', sizes: ['4.00-8', '135-10', '135-10 HP'], type: 'Bias, tube type', use: 'Rickshaw & CNG' },
-  { id: 'servis-champion-dg', vehicle: 'lcv', brand: 'servis', title: 'Champion CG / DG · Bazuka', sizes: ['4.50-12', '5.00-12', '6.50-14', '7.50-16'], type: 'Bias, tube type', use: 'Suzuki pickup & loader' },
   ...CATALOG,
 ].sort((a, b) => VEHICLES.findIndex((v) => v.slug === a.vehicle) - VEHICLES.findIndex((v) => v.slug === b.vehicle))
 

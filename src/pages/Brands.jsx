@@ -2,7 +2,7 @@ import { BRANDS, RANGE, brandBySlug, waLink } from '../data/site.js'
 import { BRAND_IMG } from '../data/images.js'
 import Icon, { WhatsAppIcon } from '../components/Icon.jsx'
 import { BrandMark, CtaBand, PageHead, SectionHead } from '../components/ui.jsx'
-import { BrandTile, CallButton, TyreGroups } from '../components/shop.jsx'
+import { BrandTile, CallButton, SwitchRow, TyreGroups } from '../components/shop.jsx'
 
 export default function Brands() {
   return (
@@ -22,7 +22,9 @@ export function BrandDetail({ slug }) {
   const b = brandBySlug(slug)
   return (
     <>
-      <PageHead title={`${b.name} tyres`} crumbs={[{ label: 'Tyre brands', to: '/brands' }, { label: b.name }]} />
+      <PageHead title={`${b.name} tyres`} crumbs={[{ label: 'Tyre brands', to: '/brands' }, { label: b.name }]}>
+        <SwitchRow label="Other brands" current={slug} items={BRANDS.map((x) => ({ slug: x.slug, name: x.name, to: `/brands/${x.slug}` }))} />
+      </PageHead>
       <section className="section section--first">
         <div className="container">
           <div className="brand-top">

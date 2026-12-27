@@ -172,9 +172,6 @@ a.make-tile:hover, .model-card:hover, .tyre-card:hover, .brand-tile:hover, .type
 .crumbs i { margin-inline: 8px; font-style: normal; color: #9aa0ab; }
 .crumbs a:hover { text-decoration: underline; }
 .crumbs b { font-weight: 500; }
-.make-links { display: flex; flex-wrap: wrap; gap: 10px; }
-.make-links a { display: grid; place-items: center; min-width: 116px; min-height: 68px; padding: 0 20px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); }
-.make-links a:hover { border-color: #b9bec7; }
 .model-top { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: center; }
 .model-top .vehicle-photo { height: 320px; padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); }
 .model-top p { margin: 14px 0 20px; }
@@ -356,7 +353,7 @@ a.make-tile:hover, .model-card:hover, .tyre-card:hover, .brand-tile:hover, .type
 body, .section--soft { background: var(--page); }
 .section--soft { padding-top: 0; }
 .header, .footer, .drawer { background: #fff; }
-.make-tile, .model-card, .tyre-card, .brand-tile, .type-tile, .info, .finder, .quote-form, .make-links a,
+.make-tile, .model-card, .tyre-card, .brand-tile, .type-tile, .info, .finder, .quote-form,
 .model-top .vehicle-photo, .brand-top__logo, .product__img, .search, .note, .list-side, .catalog__side, .article { background: #fff; box-shadow: 0 1px 3px rgb(22 24 29 / .07); }
 .make-tile--ask { background: var(--yellow-soft); }
 .finder__tabs button { background: #f1f3f6; }
@@ -533,3 +530,36 @@ body, .section--soft { background: var(--page); }
 .tyre-group__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin-bottom: 16px; }
 .tyre-group__head h2 { font-size: 1.35rem; }
 .tyre-group__head h2 span { font-weight: 500; opacity: .6; }
+.tyre-group__all { margin-top: 18px; }
+
+/* Switch company, model or brand without going back */
+.switch { position: relative; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.switch .chip { flex: none; gap: 8px; }
+.switch .chip img { width: 24px; height: 18px; object-fit: contain; }
+.switch .is-active img { padding: 2px; border-radius: 4px; background: #fff; }
+.switch-model { display: grid; grid-template-columns: repeat(2, minmax(0, 260px)); gap: 12px; margin-top: 18px; }
+.size-block .tyre-group__head h3 { font-size: 1.15rem; }
+.size-block .tyre-group__head h3 span { font-weight: 500; opacity: .6; }
+.size-block .tyre-group + .tyre-group { margin-top: 28px; }
+@media (max-width: 760px) {
+  .switch { flex-wrap: nowrap; margin-inline: -20px; padding: 0 20px 6px; overflow-x: auto; scrollbar-width: none; }
+  .switch-model { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Home slider: title, text and buttons stay in the same place on every slide */
+.hero__text h2 span { display: block; white-space: nowrap; }
+@media (max-width: 1199px) {
+  .hero { -webkit-tap-highlight-color: transparent; }
+  .hero__slide { align-items: flex-end; }
+  .hero__text { padding-bottom: 128px; }
+  .hero__text p { min-height: 3.2em; }
+}
+@media (max-width: 760px) {
+  .hero__slide { align-items: stretch; }
+  .hero__text { display: flex; flex: 1; flex-direction: column; padding-bottom: 104px; }
+  .hero__text h2 span { display: inline; }
+  .hero__text .actions { margin-top: auto; }
+}
+@media (min-width: 761px) and (max-width: 1199px) { .hero__text p { max-width: 18em; } }
+@media (max-width: 380px) { .hero__text h2 { font-size: 32px; } }
+@media (max-width: 340px) { .hero__text h2 { font-size: 28px; } .hero__text .btn { font-size: 13px; white-space: nowrap; } .hero__text .btn--primary .icon { display: none; } .hero__nav .slider-nav { margin-left: -12px; } }
